@@ -620,6 +620,9 @@ function $$(sel,root){ return Array.prototype.slice.call((root||document).queryS
 
 function allModulesFlat(){ var out=[]; COURSE.years.forEach(function(y){ y.modules.forEach(function(m){ out.push(m); }); }); return out; }
 function modNo(mid){ var ms=allModulesFlat(); for(var i=0;i<ms.length;i++){ if(ms[i].id===mid) return i+1; } return 0; }
+function modulePassed(mid){ var m=modData(mid); if(!m) return false; var all=m.lessons.every(function(l){ return lessonDone(mid,l.id); }); return all && quizPassed(mid); }
+function moduleUnlocked(mid){ var ms=allModulesFlat(); for(var i=0;i<ms.length;i++){ if(ms[i].id===mid){ for(var j=i-1;j>=0;j--){ if(ms[j].state==="ready") return modulePassed(ms[j].id); } return true; } } return false; }
+function unlockNeed(mid){ var ms=allModulesFlat(); for(var i=0;i<ms.length;i++){ if(ms[i].id===mid){ var pv=null,pn=0; for(var j=i-1;j>=0;j--){ if(ms[j].state==="ready"){ pv=ms[j]; pn=j; break; } } if(!pv) return null; var m=modData(pv.id); var left=0; if(m){ m.lessons.forEach(function(l){ if(!lessonDone(pv.id,l.id)) left++; }); } var q=quizPassed(pv.id); return {n:pn+1, title:pv.en, lessonsLeft:left, quiz:q}; } } return null; }
 function prac(key){ if(!S.prac) S.prac={}; if(!S.prac[key]) S.prac[key]={v:0,streak:0,done:false}; return S.prac[key]; }
 function lessonDone(mid,lid){ var p=S.prac&&S.prac[mid+"/"+lid]; return !!(p && p.done); }
 function allModules(){ var out=[]; COURSE.years.forEach(function(y){ y.modules.forEach(function(m){ out.push(m); }); }); return out; }
@@ -902,10 +905,11 @@ function side(activeId){
     h += '<div class="sidegroup">'+esc(y.label.split("·")[0].trim())+'</div>';
     y.modules.forEach(function(m){
       var ready = m.state==="ready";
-      var cls = "sidemod"+(ready?" ready":"")+(modDone(m.id)?" done":"")+(m.id===activeId?" on":"");
-      h += '<button class="'+cls+'" data-go="#/m/'+m.id+'"><span class="tick">'+(modDone(m.id)?"✓":"")+'</span>'+
+      var unlocked=moduleUnlocked(m.id);
+      var cls = "sidemod"+(ready?" ready":"")+(modulePassed(m.id)?" done":"")+(m.id===activeId?" on":"");
+      h += '<button class="'+cls+'" '+(unlocked?'data-go="#/m/'+m.id+'"':'disabled style="opacity:.5"')+'><span class="tick">'+(modulePassed(m.id)?"✓":"")+'</span>'+
            '<span class="lbl">Module '+modNo(m.id)+'<small>'+esc(m.en)+'</small></span>'+
-           (ready?'':'<span class="st">soon</span>')+'</button>';
+           (!unlocked?'<span class="st">LOCK</span>':(ready?'':'<span class="st">soon</span>'))+'</button>';
     });
   });
   var earned = Object.keys(S.certs||{});
@@ -939,11 +943,15 @@ function viewHome(){
       var ready=m.state==="ready";
       var lessons = ready ? modData(m.id).lessons.length : 0;
       var done = ready ? modData(m.id).lessons.filter(function(l){ return S.done[m.id+"/"+l.id]; }).length : 0;
-      h += '<button class="card" data-go="#/m/'+m.id+'">';
-      h += '<div class="top"><span class="code">Module '+modNo(m.id)+'</span><h3>'+esc(m.fr)+'</h3>'+(modDone(m.id)?'<span class="tag ok">✓ done</span>':'')+'</div>';
+      var unlocked=moduleUnlocked(m.id), need=unlockNeed(m.id);
+      h += '<button class="card" '+(unlocked?'data-go="#/m/'+m.id+'"':'disabled style="opacity:.55"')+'>';
+      h += '<div class="top"><span class="code">Module '+modNo(m.id)+'</span><h3>'+esc(m.fr)+'</h3>'+(modulePassed(m.id)?'<span class="tag ok">✓ passed</span>':'')+(unlocked?'':'<span class="tag soon">locked</span>')+'</div>';
       h += '<div class="en">'+esc(m.en)+'</div>';
       h += '<div class="meta">'+esc(m.hours)+(ready?' · '+lessons+' lessons · '+done+' done':' · not built yet')+'</div>';
-      if(ready) h += '<div class="meta"><span class="tag ok">Ready</span>'+(quizPassed(m.id)?' <span class="tag ok">quiz '+S.quiz[m.id].best+'/10</span>':'')+'</div>';
+      if(!unlocked && need){
+        h += '<div class="meta">Locked. Pass Module '+need.n+' first'+(need.lessonsLeft?' — '+need.lessonsLeft+' lesson(s) of practice left':'')+(need.quiz?'':' and its test')+'.</div>';
+        h += ar("مغلق. انجح في الوحدة "+need.n+" أولًا.");
+      } else if(ready) h += '<div class="meta"><span class="tag ok">Ready</span>'+(quizPassed(m.id)?' <span class="tag ok">test '+S.quiz[m.id].best+'/10</span>':'')+'</div>';
       else h += '<div class="meta"><span class="tag soon">Coming</span></div>';
       h += '</button>';
     });
@@ -953,8 +961,25 @@ function viewHome(){
   $("#app").innerHTML=h;
 }
 
+function lockedScreen(mid){
+  var need=unlockNeed(mid);
+  header("Module "+modNo(mid)); side(mid);
+  var h='<h1>Module '+modNo(mid)+' is locked</h1>';
+  h+=ar("الوحدة "+modNo(mid)+" مغلقة.");
+  if(need){
+    var prevId = allModulesFlat()[need.n-1].id;
+    h+='<div class="card"><b>Finish Module '+need.n+' first.</b><div class="en">'+esc(need.title)+'</div>';
+    h+='<div class="meta">'+(need.lessonsLeft? need.lessonsLeft+' lesson(s) of practice still to pass':'All lessons passed')+(need.quiz?' · test passed':' · test not passed yet')+'</div></div>';
+    h+=ar("أكمل الوحدة "+need.n+" أولًا: "+(need.lessonsLeft? "باقي "+need.lessonsLeft+" درسًا" : "كل الدروس ناجحة")+(need.quiz?" والاختبار ناجح":" والاختبار لم يُنجز")+".");
+    h+='<button class="btn" data-go="#/m/'+prevId+'">Go to Module '+need.n+'</button>';
+  }
+  h+='<button class="btn ghost" data-go="#/">Back to the course</button>';
+  $("#app").innerHTML=h;
+}
+
 function viewModule(mid){
   var meta=modMeta(mid); if(!meta){ location.hash="#/"; return; }
+  if(!moduleUnlocked(mid)){ lockedScreen(mid); return; }
   var m=modData(mid);
   header(mid+" · "+meta.en); side(mid);
   var h='<div class="small">Module '+modNo(mid)+' · '+esc(meta.hours)+'</div>';
@@ -987,6 +1012,7 @@ function viewModule(mid){
 function viewLesson(mid,lid){
   var meta=modMeta(mid), l=lessonById(mid,lid);
   if(!l){ location.hash="#/m/"+mid; return; }
+  if(!moduleUnlocked(mid)){ lockedScreen(mid); return; }
   header("Module "+modNo(mid)+" · Lesson "+l.id.replace("l","")); side(mid);
   S.last={m:mid,l:lid}; save();
   var play=null;
@@ -1067,6 +1093,7 @@ function renderPractice(mid,lid,msgs){
 function viewQuiz(mid){
   var meta=modMeta(mid), m=modData(mid);
   if(!m){ location.hash="#/m/"+mid; return; }
+  if(!moduleUnlocked(mid)){ lockedScreen(mid); return; }
   header(mid+" · Quiz"); side(mid);
   if(!quizRun || quizRun.mid!==mid){
     var q=S.quiz[mid];
