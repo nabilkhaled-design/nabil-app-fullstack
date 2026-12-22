@@ -406,15 +406,29 @@ var quizRun = null;
 var lastErr = {};
 var activeBox = null;
 
+var STORE = {
+  get: function(k){
+    try{ if(window.Android && window.Android.getPref){ var v=window.Android.getPref(k); if(v) return v; } }catch(e){}
+    try{ return localStorage.getItem(k); }catch(e){ return null; }
+  },
+  set: function(k,v){
+    try{ if(window.Android && window.Android.setPref){ window.Android.setPref(k,v); return; } }catch(e){}
+    try{ localStorage.setItem(k,v); }catch(e){}
+  },
+  del: function(k){
+    try{ if(window.Android && window.Android.setPref){ window.Android.setPref(k,""); } }catch(e){}
+    try{ localStorage.removeItem(k); }catch(e){}
+  }
+};
 function load(){
-  try{ var r = localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){}
+  try{ var r = STORE.get(KEY); if(r) return JSON.parse(r); }catch(e){}
   var old = null;
-  try{ old = JSON.parse(localStorage.getItem("ista-dd-v1")||"null"); }catch(e){}
+  try{ old = JSON.parse(STORE.get("ista-dd-v1")||"null"); }catch(e){}
   var base = {code:{},done:{},quiz:{},certs:{},last:null,name:"\u0646\u0628\u064a\u0644 \u0627\u0631\u0642\u064a\u0642\u064a"};
   if(old && old.done){ base.done = old.done; base.code = old.code || {}; base.quiz = old.quiz || {}; base.last = old.last || null; }
   return base;
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ STORE.set(KEY, JSON.stringify(S)); }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function ar(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
 function $(sel,root){ return (root||document).querySelector(sel); }
@@ -913,7 +927,7 @@ $("#back").addEventListener("click", function(){
 });
 $("#reset").addEventListener("click", function(ev){
   ev.preventDefault();
-  if(confirm("Erase all progress and certificates on this phone?")){ localStorage.removeItem(KEY); S=load(); render(); }
+  if(confirm("Erase all progress and certificates on this phone?")){ STORE.del(KEY); S=load(); render(); }
 });
 window.addEventListener("hashchange", render);
 render();
