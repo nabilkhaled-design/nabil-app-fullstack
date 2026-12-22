@@ -435,8 +435,15 @@ function docFor(html,css,js){
   return "<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><style>"+(css||"")+"</style></head><body>"+(html||"")+
   "<script>window.onerror=function(m){try{window.parent.postMessage({__istaErr:String(m)},'*');}catch(e){}};try{"+(js||"")+"}catch(e){window.onerror(String(e&&e.message||e));}<\/script></body></html>";
 }
+var activeBox = null;
 window.addEventListener("message", function(ev){
-  if(ev.data && ev.data.__istaErr){ lastErr.current = ev.data.__istaErr; }
+  if(ev.data && ev.data.__istaErr){
+    lastErr.current = ev.data.__istaErr;
+    if(activeBox){
+      var res = $(".res", activeBox);
+      if(res) res.innerHTML = '<div class="msg bad"><b>Your JavaScript throws an error:</b><br>'+esc(ev.data.__istaErr)+ar("الشيفرة فيها خطأ يمنعها من العمل: "+ev.data.__istaErr)+'</div>';
+    }
+  }
 });
 
 function initPlay(box){
@@ -446,7 +453,11 @@ function initPlay(box){
   $$(".ed",box).forEach(function(ta){
     var lang = ta.getAttribute("data-lang");
     ta.value = (saved && saved[lang] != null) ? saved[lang] : (tpl.start[lang]||"");
-    ta.addEventListener("input", function(){ ta.style.height="auto"; ta.style.height=(ta.scrollHeight+4)+"px"; });
+    ta.addEventListener("input", function(){
+      ta.style.height="auto"; ta.style.height=(ta.scrollHeight+4)+"px";
+      clearTimeout(box.__t);
+      box.__t = setTimeout(function(){ runPlay(box); }, 500);
+    });
   });
   $$(".tab",box).forEach(function(tb){
     tb.addEventListener("click", function(){
@@ -471,6 +482,7 @@ function runPlay(box){
   var c = readCode(box);
   S.code[key] = c; save();
   lastErr.current = null;
+  activeBox = box;
   var f = $(".prev",box);
   f.srcdoc = docFor(c.html,c.css,c.js);
   $(".res",box).innerHTML = "";
@@ -481,6 +493,7 @@ function checkPlay(box){
   var tpl = box.__tpl;
   var c = readCode(box);
   S.code[key] = c; save();
+  activeBox = null;
   var res = $(".res",box);
   res.innerHTML = '<div class="msg">Checking…</div>';
 
