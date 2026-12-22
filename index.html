@@ -720,6 +720,7 @@ function pdfFromJPEG(b64, wpx, hpx){
 
 function certImage(mid){
   var meta = modMeta(mid), c = S.certs[mid], lv = levelOf(mid);
+  if(c && !c.code){ c.code = certCode(c.name, mid, c.date); save(); }
   var W=1684, H=1190;
   var cv = document.createElement("canvas"); cv.width=W; cv.height=H;
   var x = cv.getContext("2d");
