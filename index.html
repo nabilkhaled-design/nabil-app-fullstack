@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4338ca">
-<title>ISTA Full Stack — Développement Digital</title>
+<title>Développement Digital</title>
 <style>
 :root{
   --bg:#f4f5fb; --card:#fff; --ink:#12172b; --muted:#5b6478; --line:#e3e6f0;
@@ -119,7 +119,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
   <div class="row">
     <button class="iconbtn" id="menu" aria-label="Modules">☰</button>
     <button class="iconbtn" id="back" aria-label="Back">←</button>
-    <div class="brand"><span class="dot"></span><span id="crt">Développement Digital</span></div>
+    <div class="brand"><span class="dot"></span><span id="crt">Course</span></div>
     <div class="pct" id="pct">0%</div>
   </div>
 </header>
@@ -130,56 +130,58 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
   <div class="content"><main id="app"></main></div>
 </div>
 <footer>
-  <div>Built for Nabil Rkiki · Programme modelled on the OFPPT <b>Développement Digital</b> (Technicien Spécialisé) syllabus.</div>
-  <div class="ar">مبني لنبيل الرقيقي · البرنامج مبني على مسلك «التطوير الرقمي» في التكوين المهني.</div>
+  <div>Built for Nabil Rkiki · progress and certificates are saved on this device.</div>
+  <div class="ar">مبني لنبيل الرقيقي · التقدّم والشهادات تُحفظ على هذا الجهاز.</div>
   <p><a href="#" id="reset">Reset my progress</a></p>
 </footer>
 <script>
-/* ============ COURSE DATA (OFPPT / ISTA "Développement Digital") ============ */
+/* ============ COURSE DATA ============ */
+const COURSE_TITLE = "Développement Digital";
+const COURSE_TITLE_AR = "\u0627\u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0631\u0642\u0645\u064a";
 
 const COURSE = {
   years: [
     {
-      label: "Year 1 · Tronc commun — the same for every option",
-      labelAr: "السنة الأولى · جذع مشترك — نفس البرنامج لكل المسالك",
+      label: "Level 1 · Foundations — the same for everyone",
+      labelAr: "المستوى الأول · الأساسيات — نفسه للجميع",
       modules: [
-        { id:"M101", fr:"Se situer au regard du métier et de la démarche de formation", en:"Find your place in the job and in the training", hours:"15 h", state:"ready",
+        { id:"mod1", fr:"Se situer au regard du métier et de la démarche de formation", en:"Find your place in the job and in the training", hours:"15 h", state:"ready",
           covers:[{en:"What a developer does all day, and the team around him",ar:"ماذا يفعل المطوّر طوال اليوم، ومن حوله في الفريق"},{en:"Front-end, back-end, full-stack: the three families of jobs",ar:"الواجهة، الخادم، والفول ستاك: ثلاث عائلات من المهن"},{en:"How the two years work: modules, EFM exams, the stage",ar:"كيف تسير السنتان: الوحدات، امتحانات نهاية الوحدة، التدريب"}]},
-        { id:"M102", fr:"Acquérir les bases de l'algorithmique", en:"Learn the basics of algorithms", hours:"120 h", state:"soon",
+        { id:"mod2", fr:"Acquérir les bases de l'algorithmique", en:"Learn the basics of algorithms", hours:"120 h", state:"soon",
           covers:[{en:"Variables, conditions, loops, arrays, functions",ar:"المتغيّرات، الشروط، الحلقات، الجداول، الدوال"},{en:"Flowcharts and pseudo-code before real code",ar:"المخطّطات الانسيابية والشيفرة الوصفية قبل الشيفرة الحقيقية"},{en:"Problem solving: split a big problem into small steps",ar:"حلّ المشاكل: تقسيم مشكلة كبيرة إلى خطوات صغيرة"}]},
-        { id:"M103", fr:"Programmer en orienté objet", en:"Program with objects", hours:"100–120 h", state:"soon",
+        { id:"mod3", fr:"Programmer en orienté objet", en:"Program with objects", hours:"100–120 h", state:"soon",
           covers:[{en:"Classes, objects, attributes, methods",ar:"الأصناف، الكائنات، الخصائص، الدوال"},{en:"Encapsulation, inheritance, polymorphism",ar:"التغليف، الوراثة، تعدّد الأشكال"},{en:"Writing code you can reuse instead of copy-paste",ar:"كتابة شيفرة قابلة لإعادة الاستعمال بدل النسخ واللصق"}]},
-        { id:"M104", fr:"Développer des sites web statiques", en:"Build static websites", hours:"90–100 h", state:"ready",
+        { id:"mod4", fr:"Développer des sites web statiques", en:"Build static websites", hours:"90–100 h", state:"ready",
           covers:[{en:"HTML5: the structure of every page on the web",ar:"HTML5: بنية كل صفحة على الويب"},{en:"CSS3: colours, spacing, the box model",ar:"CSS3: الألوان، المسافات، صندوق العناصر"},{en:"Flexbox and responsive design for the phone",ar:"فليكس بوكس وتصميم متوافق مع الهاتف"},{en:"Forms, then Bootstrap 5",ar:"الاستمارات، ثم بوتستراب 5"}]},
-        { id:"M105", fr:"Programmer en JavaScript", en:"Program in JavaScript", hours:"120 h", state:"soon",
+        { id:"mod5", fr:"Programmer en JavaScript", en:"Program in JavaScript", hours:"120 h", state:"soon",
           covers:[{en:"Syntax, variables, functions, arrays, objects",ar:"الصياغة، المتغيّرات، الدوال، الجداول، الكائنات"},{en:"The DOM: changing the page from code",ar:"DOM: تغيير الصفحة انطلاقًا من الشيفرة"},{en:"Events, forms, fetch and JSON from an API",ar:"الأحداث، الاستمارات، fetch و JSON من واجهة برمجية"}]},
-        { id:"M106", fr:"Manipuler des bases de données", en:"Work with databases", hours:"90–105 h", state:"soon",
+        { id:"mod6", fr:"Manipuler des bases de données", en:"Work with databases", hours:"90–105 h", state:"soon",
           covers:[{en:"Modelling with Merise: MCD and MLD",ar:"النمذجة بمنهجية Merise: MCD و MLD"},{en:"Normalisation, keys, relations",ar:"التطبيع، المفاتيح، العلاقات"},{en:"SQL: SELECT, JOIN, INSERT, UPDATE, DELETE on MySQL",ar:"SQL: SELECT و JOIN و INSERT و UPDATE و DELETE على MySQL"}]},
-        { id:"M107", fr:"Développer des sites web dynamiques", en:"Build dynamic websites", hours:"120 h", state:"soon",
+        { id:"mod7", fr:"Développer des sites web dynamiques", en:"Build dynamic websites", hours:"120 h", state:"soon",
           covers:[{en:"PHP on the server: variables, forms, sessions",ar:"PHP على الخادم: المتغيّرات، الاستمارات، الجلسات"},{en:"Connecting a page to a MySQL database (CRUD)",ar:"ربط صفحة بقاعدة بيانات MySQL (CRUD)"},{en:"Logins, web services, sending a real form by email",ar:"تسجيل الدخول، الخدمات البرمجية، إرسال استمارة حقيقية"}]},
-        { id:"M108", fr:"S'initier à la sécurité des systèmes d'information", en:"Get started with information security", hours:"60–75 h", state:"soon",
+        { id:"mod8", fr:"S'initier à la sécurité des systèmes d'information", en:"Get started with information security", hours:"60–75 h", state:"soon",
           covers:[{en:"The common attacks: injection, XSS, weak passwords",ar:"الهجمات الشائعة: الحقن، XSS، كلمات السرّ الضعيفة"},{en:"Encryption, HTTPS, protecting personal data",ar:"التشفير، HTTPS، حماية المعطيات الشخصية"},{en:"The OWASP rules every junior is expected to know",ar:"قواعد OWASP التي يُتوقّع من كل مبتدئ معرفتها"}]}
       ]
     },
     {
-      label: "Year 2 · Option Web Full Stack",
-      labelAr: "السنة الثانية · مسلك الويب فول ستاك",
+      label: "Level 2 · Full-Stack Web Development",
+      labelAr: "المستوى الثاني · تطوير الويب فول ستاك",
       modules: [
-        { id:"M201", fr:"Préparation d'un projet web", en:"Prepare a web project", hours:"60 h", state:"soon",
+        { id:"mod9", fr:"Préparation d'un projet web", en:"Prepare a web project", hours:"60 h", state:"soon",
           covers:[{en:"Writing the cahier des charges",ar:"كتابة دفتر التحملات"},{en:"Needs, users, wireframes, planning",ar:"الحاجيات، المستخدمون، المخطّطات، التخطيط"}]},
-        { id:"M202", fr:"Approche agile", en:"Work the agile way", hours:"120 h", state:"soon",
+        { id:"mod10", fr:"Approche agile", en:"Work the agile way", hours:"120 h", state:"soon",
           covers:[{en:"Agile principles, Scrum roles and rituals",ar:"مبادئ Agile، أدوار وطقوس Scrum"},{en:"Kanban, user stories, estimating work",ar:"Kanban، قصص المستخدم، تقدير العمل"}]},
-        { id:"M203", fr:"Gestion des données", en:"Manage data", hours:"90 h", state:"soon",
+        { id:"mod11", fr:"Gestion des données", en:"Manage data", hours:"90 h", state:"soon",
           covers:[{en:"Advanced SQL, stored procedures, transactions, triggers",ar:"SQL متقدّم، الإجراءات المخزّنة، المعاملات، المشغّلات"},{en:"Indexes, backups, and a first look at NoSQL",ar:"الفهارس، النسخ الاحتياطي، ونظرة أولى على NoSQL"}]},
-        { id:"M204", fr:"Développement front-end", en:"Front-end development (React)", hours:"90 h", state:"soon",
+        { id:"mod12", fr:"Développement front-end", en:"Front-end development (React)", hours:"90 h", state:"soon",
           covers:[{en:"Components, JSX, hooks, routing",ar:"المكوّنات، JSX، الهوكس، التنقّل"},{en:"Calling a REST API from the page",ar:"استدعاء واجهة REST من الصفحة"}]},
-        { id:"M205", fr:"Développement back-end", en:"Back-end development (Laravel)", hours:"120 h", state:"soon",
+        { id:"mod13", fr:"Développement back-end", en:"Back-end development (Laravel)", hours:"120 h", state:"soon",
           covers:[{en:"MVC, routing, Eloquent ORM",ar:"MVC، التوجيه، Eloquent ORM"},{en:"Authentication and a secure REST API",ar:"المصادقة وواجهة REST آمنة"}]},
-        { id:"M206", fr:"Création d'une application Cloud native", en:"Build a cloud-native application", hours:"90 h", state:"soon",
+        { id:"mod14", fr:"Création d'une application Cloud native", en:"Build a cloud-native application", hours:"90 h", state:"soon",
           covers:[{en:"Containers, environment variables, deployment",ar:"الحاويات، متغيّرات البيئة، النشر"},{en:"Cloud services and the first CI/CD pipeline",ar:"خدمات السحابة وأول خط نشر آلي"}]},
-        { id:"M207", fr:"Projet de synthèse", en:"Final project", hours:"60 h", state:"soon",
+        { id:"mod15", fr:"Projet de synthèse", en:"Final project", hours:"60 h", state:"soon",
           covers:[{en:"A complete application, built in a team, defended",ar:"تطبيق كامل، يُبنى في فريق، ويُدافَع عنه"}]},
-        { id:"M208", fr:"Intégration du milieu professionnel", en:"Internship in a company", hours:"160 h", state:"soon",
+        { id:"mod16", fr:"Intégration du milieu professionnel", en:"Internship in a company", hours:"160 h", state:"soon",
           covers:[{en:"The stage that often becomes the first job",ar:"التدريب الذي يصبح غالبًا أول وظيفة"}]}
       ]
     }
@@ -192,8 +194,8 @@ const COURSE = {
   },
   modules: {
 
-    /* ------------------------------ M101 ------------------------------ */
-    M101: {
+    /* Module 1 */
+    mod1: {
       lessons: [
         {
           id:"l1", title:"What a web developer really does", titleAr:"ماذا يفعل مطوّر الويب فعلًا", min:6,
@@ -206,8 +208,8 @@ const COURSE = {
               {en:"The hard part is rarely the language. It is understanding exactly what is asked.", ar:"الصعب نادرًا ما يكون اللغة. الصعب هو فهم المطلوب بالضبط."},
               {en:"Every page on the web is built from the same three blocks: HTML, CSS, JavaScript.", ar:"كل صفحة على الويب مبنية من نفس اللبنات الثلاث: HTML و CSS و JavaScript."}
             ]},
-            {t:"note", en:"ISTA trains you for this exact job: two years, then the Technicien Spécialisé diploma in Développement Digital.", ar:"التكوين المهني يكوّنك لهذا العمل بالضبط: سنتان، ثم دبلوم تقني متخصّص في التطوير الرقمي."},
-            {t:"play", key:"M101l1",
+            {t:"note", en:"This course trains you for this exact job: the lessons follow the order a working developer learns in.", ar:"التكوين المهني يكوّنك لهذا العمل بالضبط: سنتان، ثم دبلوم تقني متخصّص في التطوير الرقمي."},
+            {t:"play", key:"mod1l1",
               start:{html:"<h1>Hello</h1>\n\n<p>Write one sentence about you.</p>", css:"body{font-family:sans-serif;padding:12px}", js:""},
               task:{en:"Change the text inside <h1> to your own name, and write your own sentence inside the <p>.", ar:"غيّر النصّ داخل <h1> إلى اسمك، واكتب جملتك داخل <p>."},
               checks:[
@@ -228,7 +230,7 @@ const COURSE = {
               {en:"Back-end languages: PHP and Laravel, or Node.js, plus SQL.", ar:"لغات الخادم: PHP و Laravel، أو Node.js، مع SQL."},
               {en:"In this course you start where every real developer starts: a page in the browser.", ar:"في هذا المسار تبدأ من حيث يبدأ كل مطوّر حقيقي: صفحة في المتصفّح."}
             ]},
-            {t:"play", key:"M101l2",
+            {t:"play", key:"mod1l2",
               start:{html:"<button id='b'>Click me</button>\n<p id='out'>Nothing yet</p>", css:"body{font-family:sans-serif;padding:12px}", js:"document.getElementById('b').onclick = function(){\n  document.getElementById('out').textContent = 'You clicked me';\n};"},
               task:{en:"The button already works. Run it, click it, then change only the message inside the JavaScript to anything you like.", ar:"الزرّ يعمل أصلًا. شغّله، اضغط عليه، ثم غيّر الرسالة فقط داخل JavaScript كما تريد."},
               checks:[
@@ -240,12 +242,12 @@ const COURSE = {
         {
           id:"l3", title:"How the training works, and how to pass it", titleAr:"كيف يسير التكوين، وكيف تنجح فيه", min:8,
           blocks:[
-            {t:"p", en:"Each year is cut into modules with a number, a number of hours, and an exam at the end called the EFM.", ar:"كل سنة مقسّمة إلى وحدات لها رقم وعدد ساعات، وامتحان في النهاية اسمه EFM."},
-            {t:"p", en:"Your mark is continuous assessment plus the EFM. The usual rule is 33% CC and 67% EFM, and a mark under 7/20 in the EFM blocks the module.", ar:"نقطتك هي المراقبة المستمرّة زائد EFM. القاعدة المعتادة 33% للمراقبة و67% للامتحان، ونقطة أقل من 7/20 في EFM تُسقط الوحدة."},
-            {t:"p", en:"Year one is the tronc commun: everybody studies the same eight technical modules. Year two you choose Web Full Stack, mobile apps, or VR/AR.", ar:"السنة الأولى جذع مشترك: الجميع يدرس نفس الوحدات التقنية الثماني. في السنة الثانية تختار الويب فول ستاك أو تطبيقات الهاتف أو الواقع الافتراضي."},
-            {t:"p", en:"The last module is a stage of 160 hours in a company. For many students it becomes the first job, so take it seriously.", ar:"الوحدة الأخيرة تدريب 160 ساعة في شركة. عند كثير من المتدرّبين يصبح أول وظيفة، فخُذه بجدية."},
+            {t:"p", en:"The course is cut into modules. Each module has a number, a set of lessons, and a test at the end.", ar:"المسار مقسّم إلى وحدات. كل وحدة لها رقم ودروس واختبار في النهاية."},
+            {t:"p", en:"Your mark is continuous assessment plus the EFM. The usual rule is 33% CC and 67% EFM, and a mark under 7/20 in the EFM blocks the module.", ar:"في المدرسة الحقيقية نقطتك تجمع العمل اليومي والاختبار النهائي، ونقطة ضعيفة جدًا في الاختبار قد تُسقط الوحدة. هنا تُحسب الوحدة عندما تنجح في اختبارها."},
+            {t:"p", en:"Level one is the same for everybody: eight modules that build the foundations. Level two goes full-stack: projects, front-end, back-end and the cloud.", ar:"المستوى الأول نفسه للجميع: ثماني وحدات تبني الأساس. المستوى الثاني يمضي إلى الفول ستاك: المشاريع والواجهة والخادم والسحابة."},
+            {t:"p", en:"The last step is an internship in a company, around 160 hours. For many people it becomes the first job, so take it seriously.", ar:"الخطوة الأخيرة تدريب في شركة، حوالي 160 ساعة. عند كثيرين يصبح أول وظيفة، فخُذه بجدية."},
             {t:"note", en:"Study plan for a phone: 20 minutes a day, one lesson, one exercise. This app remembers where you stopped, so you never start from zero.", ar:"خطة الدراسة على الهاتف: 20 دقيقة يوميًا، درس واحد وتمرين واحد. هذا التطبيق يحفظ موضع توقّفك، فلا تبدأ من الصفر أبدًا."},
-            {t:"play", key:"M101l3",
+            {t:"play", key:"mod1l3",
               start:{html:"<h2>My study plan</h2>\n<label><input type='checkbox'> Monday · 20 min</label>\n<label><input type='checkbox'> Tuesday · 20 min</label>", css:"body{font-family:sans-serif;padding:12px} label{display:block;margin:8px 0}", js:""},
               task:{en:"Add a third day to the plan, then tick the boxes to see how a checkbox works in HTML.", ar:"أضف يومًا ثالثًا إلى الخطة، ثم أشّر المربّعات لترى كيف يعمل مربّع الاختيار في HTML."},
               checks:[
@@ -259,18 +261,18 @@ const COURSE = {
         {q:"What does a full-stack developer do?", qAr:"ماذا يفعل مطوّر الفول ستاك؟", opts:[{en:"Only the visual design of the page",ar:"التصميم البصري للصفحة فقط"},{en:"The part the visitor sees and the part on the server",ar:"الجزء الذي يراه الزائر والجزء الموجود على الخادم"},{en:"Only the database",ar:"قاعدة البيانات فقط"},{en:"Only the security of the company",ar:"أمن الشركة فقط"}], a:1},
         {q:"The part of a website that runs on the server is called…", qAr:"الجزء من الموقع الذي يعمل على الخادم يُسمّى…", opts:[{en:"front-end",ar:"الواجهة"},{en:"back-end",ar:"الخادم"},{en:"the browser",ar:"المتصفّح"},{en:"the screen",ar:"الشاشة"}], a:1},
         {q:"Which three languages build every page on the web?", qAr:"أي ثلاث لغات تبني كل صفحة على الويب؟", opts:[{en:"Python, Java, C++",ar:"Python و Java و C++"},{en:"HTML, CSS, JavaScript",ar:"HTML و CSS و JavaScript"},{en:"PHP, MySQL, Laravel",ar:"PHP و MySQL و Laravel"},{en:"Word, Excel, PowerPoint",ar:"Word و Excel و PowerPoint"}], a:1},
-        {q:"The exam at the end of an OFPPT module is called…", qAr:"امتحان نهاية الوحدة في التكوين المهني يُسمّى…", opts:[{en:"the bac",ar:"الباكالوريا"},{en:"the EFM",ar:"EFM"},{en:"the stage",ar:"التدريب"},{en:"the CC",ar:"المراقبة المستمرة"}], a:1},
-        {q:"In year one of Développement Digital, every student studies…", qAr:"في السنة الأولى من التطوير الرقمي، كل متدرّب يدرس…", opts:[{en:"his own chosen option only",ar:"مسلكه المختار فقط"},{en:"the same tronc commun modules",ar:"نفس وحدات الجذع المشترك"},{en:"only mathematics",ar:"الرياضيات فقط"},{en:"nothing technical",ar:"لا شيء تقنيًا"}], a:1},
+        {q:"In this course, a module counts as passed when…", qAr:"في هذا المسار، تُحسب الوحدة ناجحة عندما…", opts:[{en:"you open every lesson",ar:"تفتح كل الدروس"},{en:"you pass its quiz with 6 out of 10",ar:"تنجح في اختبارها بـ 6 من 10"},{en:"you reach the last page",ar:"تصل إلى الصفحة الأخيرة"},{en:"you write your name",ar:"تكتب اسمك"}], a:1},
+        {q:"In level one of this course, every learner studies…", qAr:"في المستوى الأول من هذا المسار، كل متعلّم يدرس…", opts:[{en:"his own chosen option only",ar:"مسلكه المختار فقط"},{en:"the same tronc commun modules",ar:"نفس وحدات الجذع المشترك"},{en:"only mathematics",ar:"الرياضيات فقط"},{en:"nothing technical",ar:"لا شيء تقنيًا"}], a:1},
         {q:"The last module of the programme is…", qAr:"الوحدة الأخيرة في البرنامج هي…", opts:[{en:"a written exam",ar:"امتحان كتابي"},{en:"a 160-hour internship in a company",ar:"تدريب 160 ساعة في شركة"},{en:"a holiday",ar:"عطلة"},{en:"a second tronc commun",ar:"جذع مشترك ثانٍ"}], a:1},
-        {q:"Which option belongs to year two of this filière?", qAr:"أي مسلك ينتمي إلى السنة الثانية من هذا التخصص؟", opts:[{en:"Web Full Stack",ar:"الويب فول ستاك"},{en:"Cooking",ar:"الطبخ"},{en:"Accountancy",ar:"المحاسبة"},{en:"Nursing",ar:"التمريض"}], a:0},
-        {q:"Your final mark in a module is normally built from…", qAr:"نقطتك النهائية في الوحدة تُبنى عادة من…", opts:[{en:"the EFM only",ar:"الامتحان فقط"},{en:"continuous assessment and the EFM",ar:"المراقبة المستمرّة والامتحان"},{en:"attendance only",ar:"الحضور فقط"},{en:"the director's opinion",ar:"رأي المدير"}], a:1},
+        {q:"Which track belongs to level two of this course?", qAr:"أي مسار ينتمي إلى المستوى الثاني من هذا المسار؟", opts:[{en:"Web Full Stack",ar:"الويب فول ستاك"},{en:"Cooking",ar:"الطبخ"},{en:"Accountancy",ar:"المحاسبة"},{en:"Nursing",ar:"التمريض"}], a:0},
+        {q:"In this course, a module is finished when…", qAr:"في هذا المسار، تنتهي الوحدة عندما…", opts:[{en:"the EFM only",ar:"الامتحان فقط"},{en:"continuous assessment and the EFM",ar:"المراقبة المستمرّة والامتحان"},{en:"attendance only",ar:"الحضور فقط"},{en:"the director's opinion",ar:"رأي المدير"}], a:1},
         {q:"A developer spends a big part of the day…", qAr:"المطوّر يقضي جزءًا كبيرًا من يومه…", opts:[{en:"writing new code from zero every hour",ar:"في كتابة شيفرة جديدة من الصفر كل ساعة"},{en:"reading existing code, testing and fixing",ar:"في قراءة شيفرة موجودة وتجريبها وإصلاحها"},{en:"designing logos",ar:"في تصميم الشعارات"},{en:"selling computers",ar:"في بيع الحواسيب"}], a:1},
         {q:"The best daily habit for this training is…", qAr:"أفضل عادة يومية لهذا التكوين هي…", opts:[{en:"studying 6 hours once a month",ar:"الدراسة 6 ساعات مرة في الشهر"},{en:"20 minutes a day with one exercise",ar:"20 دقيقة يوميًا مع تمرين واحد"},{en:"watching videos without coding",ar:"مشاهدة الفيديوهات دون برمجة"},{en:"memorising code without understanding",ar:"حفظ الشيفرة دون فهم"}], a:1}
       ]
     },
 
-    /* ------------------------------ M104 ------------------------------ */
-    M104: {
+    /* Module 4 */
+    mod4: {
       lessons: [
         {
           id:"l1", title:"Your first page: how HTML is built", titleAr:"صفحتك الأولى: كيف يُبنى HTML", min:7,
@@ -283,7 +285,7 @@ const COURSE = {
               {en:"<p> is a paragraph of text.", ar:"<p> فقرة نصّية."},
               {en:"Tags close: <h1>text</h1>. Forget the closing tag and the page breaks.", ar:"الوسوم تُغلق: <h1>نص</h1>. إذا نسيت الغلق تخرب الصفحة."}
             ]},
-            {t:"play", key:"M104l1",
+            {t:"play", key:"mod4l1",
               start:{html:"<h1>My first page</h1>\n<p>I am learning to code.</p>", css:"body{font-family:sans-serif;padding:12px} h1{color:#4338ca}", js:""},
               task:{en:"Add an <h2> sub-title under the <h1>, and a second <p> that says what job you want.", ar:"أضف عنوانًا فرعيًا <h2> تحت <h1>، وفقرة ثانية <p> تقول الوظيفة التي تريدها."},
               checks:[
@@ -299,8 +301,8 @@ const COURSE = {
             {t:"p", en:"A link is <a href=\"address\">text</a>. The href is where the visitor goes when he taps.", ar:"الرابط هو <a href=\"العنوان\">نص</a>. الـ href هو المكان الذي يذهب إليه الزائر عند الضغط."},
             {t:"p", en:"An image is <img src=\"address\" alt=\"description\">. The alt text is read by blind users and shown when the image fails. It is not optional.", ar:"الصورة هي <img src=\"العنوان\" alt=\"وصف\">. نصّ alt يقرأه المكفوفون ويُعرض عند فشل الصورة. ليس اختياريًا."},
             {t:"p", en:"A list is <ul> with <li> inside. Use <ol> when the order matters.", ar:"القائمة هي <ul> وداخلها <li>. استعمل <ol> عندما يكون الترتيب مهمًّا."},
-            {t:"play", key:"M104l2",
-              start:{html:"<h2>Three sites I use</h2>\n<ul>\n  <li>One</li>\n  <li>Two</li>\n  <li>Three</li>\n</ul>\n<a href=\"https://www.ofppt.ma\">OFPPT</a>\n<img src=\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><rect width='120' height='60' fill='%234338ca'/></svg>\" alt=\"a blue rectangle\">", css:"body{font-family:sans-serif;padding:12px} img{display:block;margin-top:8px;border-radius:8px}", js:""},
+            {t:"play", key:"mod4l2",
+              start:{html:"<h2>Three sites I use</h2>\n<ul>\n  <li>One</li>\n  <li>Two</li>\n  <li>Three</li>\n</ul>\n<a href='https://example.com'>Example site</a>\n<img src=\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><rect width='120' height='60' fill='%234338ca'/></svg>\" alt=\"a blue rectangle\">", css:"body{font-family:sans-serif;padding:12px} img{display:block;margin-top:8px;border-radius:8px}", js:""},
               task:{en:"Make the list real (3 sites you actually use), add a second link with a full https address, and give the image a real alt description.", ar:"اجعل القائمة حقيقية (3 مواقع تستعملها فعلًا)، أضف رابطًا ثانيًا بعنوان https كامل، وأعطِ الصورة وصف alt حقيقيًا."},
               checks:[
                 {en:"The list needs 3 items inside <ul> using <li>.", ar:"القائمة تحتاج 3 عناصر داخل <ul> باستعمال <li>.", ok:function(d){return d.querySelectorAll("ul li").length>=3;}},
@@ -319,7 +321,7 @@ const COURSE = {
               {en:"Id selector: #header { } — one single element.", ar:"محدِّد المعرّف: #header { } — عنصر واحد فقط."}
             ]},
             {t:"p", en:"Every element is a box: content, then padding (inside), then border, then margin (outside). That is the box model.", ar:"كل عنصر صندوق: المحتوى، ثم الحشو padding (الداخل)، ثم الإطار border، ثم الهامش margin (الخارج). هذا هو نموذج الصندوق."},
-            {t:"play", key:"M104l3",
+            {t:"play", key:"mod4l3",
               start:{html:"<div class='card'>\n  <h2>Nabil</h2>\n  <p>Future full-stack developer.</p>\n</div>", css:"body{font-family:sans-serif;padding:12px;background:#eef2ff}\n.card{background:#fff}", js:""},
               task:{en:"Give .card a padding of 16px, rounded corners of 12px, and a 1px solid border.", ar:"أعطِ .card حشوًا 16px، زوايا مدوّرة 12px، وإطارًا 1px solid."},
               checks:[
@@ -335,7 +337,7 @@ const COURSE = {
             {t:"p", en:"Almost everybody opens your site on a phone. A page that only looks good on a computer is a broken page.", ar:"الجميع تقريبًا يفتح موقعك على الهاتف. صفحة تبدو جيدة على الحاسوب فقط هي صفحة معطوبة."},
             {t:"p", en:"Flexbox puts children in a row or a column and spaces them: display:flex; gap:12px; align-items:center;", ar:"فليكس بوكس يضع العناصر في سطر أو عمود ويوزّع المسافات: display:flex; gap:12px; align-items:center;"},
             {t:"p", en:"A media query changes the CSS when the screen is small: @media (max-width:600px){ .row{ flex-direction:column } }", ar:"الاستعلام الإعلامي يغيّر CSS عندما تكون الشاشة صغيرة: @media (max-width:600px){ .row{ flex-direction:column } }"},
-            {t:"play", key:"M104l4",
+            {t:"play", key:"mod4l4",
               start:{html:"<div class='row'>\n  <div class='box'>One</div>\n  <div class='box'>Two</div>\n  <div class='box'>Three</div>\n</div>", css:"body{font-family:sans-serif;padding:12px}\n.box{background:#4338ca;color:#fff;padding:16px;border-radius:10px}", js:""},
               task:{en:"Make .row a flex row with a gap of 12px, then add a media query under 600px that turns it into a column.", ar:"اجعل .row سطرًا مرنًا بمسافة 12px، ثم أضف استعلامًا إعلاميًا تحت 600px يحوّله إلى عمود."},
               checks:[
@@ -355,7 +357,7 @@ const COURSE = {
               {en:"<input type=\"email\"> makes the phone show the @ keyboard. type=\"number\" shows the numbers.", ar:"<input type=\"email\"> يُظهر لوحة مفاتيح البريد على الهاتف. type=\"number\" يُظهر الأرقام."},
               {en:"required stops an empty send.", ar:"required يمنع الإرسال الفارغ."}
             ]},
-            {t:"play", key:"M104l5",
+            {t:"play", key:"mod4l5",
               start:{html:"<form>\n  <p>\n    <label for='name'>Your name</label><br>\n    <input id='name' type='text'>\n  </p>\n</form>", css:"body{font-family:sans-serif;padding:12px}\ninput{padding:10px;border:1px solid #ccc;border-radius:8px;width:100%;margin-top:4px}", js:""},
               task:{en:"Add an email field with a label, mark both fields required, and add a submit button.", ar:"أضف حقل بريد إلكتروني مع label، اجعل الحقلين إلزاميين، وأضف زرّ إرسال."},
               checks:[
@@ -373,7 +375,7 @@ const COURSE = {
             {t:"p", en:"Real projects also use Bootstrap 5, a free library of ready-made classes. The module teaches it; here you build the same card by hand first, because then Bootstrap makes sense.", ar:"المشاريع الحقيقية تستعمل أيضًا بوتستراب 5، مكتبة مجانية بأصناف جاهزة. الوحدة تدرّسها؛ هنا تبني نفس البطاقة يدويًا أولًا، لأن بوتستراب تصبح مفهومة بعد ذلك."},
             {t:"note", en:"To put your page online, free, from a phone: create a GitHub account, create a repository, open it on your phone, tap Add file then Upload files, upload index.html, then open Settings, Pages, choose Branch main, and Save. One minute later your page is live at https://your-name.github.io/your-repo/ . This course app itself lives there.", ar:"لوضع صفحتك على الأنترنت مجانًا من الهاتف: أنشئ حساب GitHub، ثم مستودعًا، افتحه على هاتفك، اضغط Add file ثم Upload files، ارفع index.html، ثم افتح Settings ثم Pages، اختر الفرع main، واضغط Save. بعد دقيقة تصبح صفحتك على https://your-name.github.io/your-repo/ . هذا التطبيق نفسه يعيش هناك."},
             {t:"note", en:"Name files like a professional: index.html, styles.css, all lowercase, no spaces. Wrap the page in <header>, <main> and <footer>: screen readers need them, and interviewers look for them.", ar:"سمِّ الملفّات كالمحترفين: index.html و styles.css، بحروف صغيرة وبدون فراغات. غلّف الصفحة بـ <header> و <main> و <footer>: تحتاجها قارئات الشاشة، ويبحث عنها المشغّلون."},
-            {t:"play", key:"M104l6",
+            {t:"play", key:"mod4l6",
               start:{html:"<div class='row'>\n  <div class='card'>\n    <img src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'140\' height=\'140\'><rect width=\'140\' height=\'140\' fill=\'%234338ca\'/><text x=\'70\' y=\'78\' font-size=\'16\' fill=\'white\' text-anchor=\'middle\'>photo</text></svg>' alt=''>\n    <h1>Your name</h1>\n    <p>Future full-stack developer.</p>\n  </div>\n</div>", css:"body{font-family:sans-serif;padding:16px;background:#f4f5fb}\n.row{display:flex;gap:12px}\n.card{background:#fff;padding:16px;border-radius:12px}", js:""},
               task:{en:"Build a card you can really show: your English lessons, or a small shop you know. An image with alt, an <h1> with the name, a <p> with the offer in one sentence, and a mailto link to contact you. Keep .row and .card.", ar:"ابنِ بطاقة يمكنك عرضها فعلًا: دروس الإنجليزية التي تعطيها، أو متجر صغير تعرفه. صورة مع alt، و<h1> بالاسم، و<p> بالعرض في جملة واحدة، ورابط mailto للتواصل. أبقِ .row و.card."},
               checks:[
@@ -393,17 +395,196 @@ const COURSE = {
         {q:"Which line makes the children of .row sit side by side?", qAr:"أي سطر يجعل أبناء .row بجانب بعضهم؟", opts:[{en:"display:flex",ar:"display:flex"},{en:"color:blue",ar:"color:blue"},{en:"font-size:20px",ar:"font-size:20px"},{en:"position:absolute",ar:"position:absolute"}], a:0},
         {q:"A media query is used to…", qAr:"الاستعلام الإعلامي يُستعمل لـ…", opts:[{en:"change the CSS for a screen size",ar:"تغيير CSS حسب حجم الشاشة"},{en:"play a video",ar:"تشغيل فيديو"},{en:"connect to the database",ar:"الاتصال بقاعدة البيانات"},{en:"compress images",ar:"ضغط الصور"}], a:0},
         {q:"Which input shows the email keyboard on a phone?", qAr:"أي حقل يُظهر لوحة مفاتيح البريد على الهاتف؟", opts:[{en:"type=\"text\"",ar:"type=\"text\""},{en:"type=\"email\"",ar:"type=\"email\""},{en:"type=\"color\"",ar:"type=\"color\""},{en:"type=\"file\"",ar:"type=\"file\""}], a:1},
-        {q:"Someone taps \"Visit OFPPT\" on this link. What happens?", qAr:"شخص يضغط على \"Visit OFPPT\" في هذا الرابط. ماذا يحدث؟", opts:[{en:"The browser tries to open the address inside href",ar:"المتصفّح يحاول فتح العنوان الموجود في href"},{en:"The browser shows the address but it is not clickable",ar:"المتصفّح يُظهر العنوان لكنه غير قابل للضغط"},{en:"It only works if href is replaced with src",ar:"يعمل فقط إذا عوّضت href بـ src"},{en:"The browser treats the text as a heading",ar:"المتصفّح يعتبر النصّ عنوانًا"}], a:0},
+        {q:"Someone taps \"Visit the site\" on this link. What happens?", qAr:"شخص يضغط على \"Visit the site\" في هذا الرابط. ماذا يحدث؟", opts:[{en:"The browser tries to open the address inside href",ar:"المتصفّح يحاول فتح العنوان الموجود في href"},{en:"The browser shows the address but it is not clickable",ar:"المتصفّح يُظهر العنوان لكنه غير قابل للضغط"},{en:"It only works if href is replaced with src",ar:"يعمل فقط إذا عوّضت href بـ src"},{en:"The browser treats the text as a heading",ar:"المتصفّح يعتبر النصّ عنوانًا"}], a:0},
         {q:"This form has <label for=\"email\"> and <input id=\"email\" type=\"email\" required>. What is true?", qAr:"هذه الاستمارة فيها <label for=\"email\"> و <input id=\"email\" type=\"email\" required>. ما الصحيح؟", opts:[{en:"Tapping the label focuses the field, and an empty or badly written email is refused",ar:"الضغط على النصّ يُركّز الحقل، والبريد الفارغ أو الخاطئ يُرفض"},{en:"Tapping the label sends the form, and any text is accepted",ar:"الضغط على النصّ يُرسل الاستمارة، وأي نصّ يُقبل"},{en:"The label works only if for matches the input type",ar:"الـ label يعمل فقط إذا طابق for نوع الحقل"},{en:"required checks the format, but type=email accepts an empty field",ar:"required يتحقّق من الشكل، لكن type=email يقبل حقلًا فارغًا"}], a:0},
         {q:"What does a responsive page do?", qAr:"ماذا تفعل الصفحة المتجاوبة؟", opts:[{en:"It changes its layout to fit the screen",ar:"تغيّر تصميمها ليناسب الشاشة"},{en:"It loads faster only",ar:"تتحمّل أسرع فقط"},{en:"It hides the text",ar:"تُخفي النصّ"},{en:"It needs an app",ar:"تحتاج تطبيقًا"}], a:0}
       ]
     }
   }
 };
+
+/* ============ MASTERY PRACTICE: each lesson has a drill with 4 real variants ============ */
+const DRILLS = {
+  "mod1/l1": {
+    name:{en:"A heading and a paragraph",ar:"عنوان وفقرة"},
+    n:4,
+    make:function(k){
+      var P=[
+        {w:"Casablanca", s:"I live in Casablanca."},
+        {w:"Meknes", s:"I teach in Meknes."},
+        {w:"my brother", s:"My brother is a driver."},
+        {w:"football", s:"I play football on Sunday."}
+      ][k%4];
+      return {
+        task:{en:"Put "+P.w+" inside an <h1>, and write a <p> that says: "+P.s, ar:"ضع «"+P.w+"» داخل <h1>، واكتب <p> يقول: "+P.s},
+        start:{html:"<h1>Hello</h1>\n<p>Write your sentence here.</p>", css:"body{font-family:sans-serif;padding:12px}", js:""},
+        checks:[
+          {en:"There is no <h1> with text.", ar:"لا يوجد <h1> فيه نصّ.", ok:function(d){var h=d.querySelector("h1");return !!h && h.textContent.trim().length>0;}},
+          {en:"The <h1> must contain: "+P.w, ar:"يجب أن يحتوي <h1> على: "+P.w, ok:function(d){var h=d.querySelector("h1");return !!h && h.textContent.toLowerCase().indexOf(P.w.toLowerCase())>=0;}},
+          {en:"The <p> must contain: "+P.s, ar:"يجب أن تحتوي <p> على: "+P.s, ok:function(d){var p=d.querySelector("p");return !!p && p.textContent.toLowerCase().replace(/\s+/g," ").indexOf(P.s.toLowerCase())>=0;}}
+        ]
+      };
+    }
+  },
+  "mod1/l2": {
+    name:{en:"A button that changes the page",ar:"زرّ يغيّر الصفحة"},
+    n:4,
+    make:function(k){
+      var P=[
+        {b:"Show the answer", m:"The answer is 42"},
+        {b:"Say hello", m:"Salam, welcome"},
+        {b:"Today", m:"Today is Monday"},
+        {b:"My name", m:"My name is Nabil"}
+      ][k%4];
+      return {
+        task:{en:"Make the button text \""+P.b+"\", and when it is clicked #out must show: "+P.m, ar:"اجعل نصّ الزرّ «"+P.b+"»، وعند الضغط يجب أن يُظهر #out: "+P.m},
+        start:{html:"<button id='b'>Click me</button>\n<p id='out'>Nothing yet</p>", css:"body{font-family:sans-serif;padding:12px}", js:"document.getElementById('b').onclick = function(){\n  document.getElementById('out').textContent = 'You clicked me';\n};"},
+        checks:[
+          {en:"The button text must be: "+P.b, ar:"نصّ الزرّ يجب أن يكون: "+P.b, ok:function(d){var b=d.querySelector("button");return !!b && b.textContent.trim().toLowerCase()===P.b.toLowerCase();}},
+          {en:"Clicking does not show: "+P.m, ar:"الضغط لا يُظهر: "+P.m, ok:function(d){var b=d.querySelector("button"),o=d.querySelector("#out");if(!b||!o)return false;b.click();return o.textContent.trim().toLowerCase().indexOf(P.m.toLowerCase())>=0;}}
+        ]
+      };
+    }
+  },
+  "mod1/l3": {
+    name:{en:"A checklist with labels",ar:"قائمة تحقّق مع عناوين"},
+    n:4,
+    make:function(k){
+      var P=[
+        {days:["Monday","Tuesday","Wednesday"], n:3},
+        {days:["Saturday","Sunday"], n:2},
+        {days:["Monday","Wednesday","Friday","Sunday"], n:4},
+        {days:["Thursday"], n:1}
+      ][k%4];
+      return {
+        task:{en:"Build a study plan with "+P.n+" checkbox(es), one for "+P.days.join(" and ")+". Each checkbox must be inside a <label> so it can be tapped.", ar:"ابنِ خطة دراسة فيها "+P.n+" مربّع اختيار، لكل من: "+P.days.join(" و ")+". كل مربّع داخل <label> حتى يمكن الضغط عليه."},
+        start:{html:"<h2>My study plan</h2>\n<label><input type='checkbox'> Monday</label>", css:"body{font-family:sans-serif;padding:12px} label{display:block;margin:8px 0}", js:""},
+        checks:[
+          {en:"There must be at least "+P.n+" checkboxes.", ar:"يجب أن يوجد على الأقل "+P.n+" مربّعات اختيار.", ok:function(d){return d.querySelectorAll("input[type=checkbox]").length>=P.n;}},
+          {en:"Every checkbox needs its own <label>.", ar:"كل مربّع اختيار يحتاج <label> خاصًا به.", ok:function(d){var ins=d.querySelectorAll("input[type=checkbox]");return ins.length>0 && Array.prototype.every.call(ins,function(i){return i.closest("label")||(i.id&&d.querySelector("label[for='"+i.id+"']"));});}},
+          {en:"The plan must name these days: "+P.days.join(", "), ar:"الخطة يجب أن تذكر: "+P.days.join("، "), ok:function(d){var t=d.body.textContent.toLowerCase();return P.days.every(function(x){return t.indexOf(x.toLowerCase())>=0;});}}
+        ]
+      };
+    }
+  },
+  "mod4/l1": {
+    name:{en:"Page structure: h1, h2, two paragraphs",ar:"بنية الصفحة: h1 و h2 وفقرتان"},
+    n:4,
+    make:function(k){
+      var P=[
+        {h:"My school", a:"About me", b:"About my class"},
+        {h:"Meknes", a:"Where I live", b:"What I like here"},
+        {h:"Learning to code", a:"Why", b:"How I study"},
+        {h:"My week", a:"Work days", b:"Weekend"}
+      ][k%4];
+      return {
+        task:{en:"An <h1> that says \""+P.h+"\", an <h2> that says \""+P.a+"\", and two <p> paragraphs, the second one starting with \""+P.b+"\".", ar:"<h1> يقول «"+P.h+"»، و<h2> يقول «"+P.a+"»، وفقرة <p> ثانية تبدأ بـ «"+P.b+"»."},
+        start:{html:"<h1>My first page</h1>\n<p>I am learning to code.</p>", css:"body{font-family:sans-serif;padding:12px} h1{color:#4338ca}", js:""},
+        checks:[
+          {en:"The <h1> must say: "+P.h, ar:"الـ <h1> يجب أن يقول: "+P.h, ok:function(d){var h=d.querySelector("h1");return !!h && h.textContent.toLowerCase().indexOf(P.h.toLowerCase())>=0;}},
+          {en:"The <h2> must say: "+P.a, ar:"الـ <h2> يجب أن يقول: "+P.a, ok:function(d){var h=d.querySelector("h2");return !!h && h.textContent.toLowerCase().indexOf(P.a.toLowerCase())>=0;}},
+          {en:"There must be two <p>, and the second must start with: "+P.b, ar:"يجب أن توجد فقرتان <p>، والثانية تبدأ بـ: "+P.b, ok:function(d){var ps=d.querySelectorAll("p");return ps.length>=2 && ps[1].textContent.toLowerCase().indexOf(P.b.toLowerCase())>=0;}}
+        ]
+      };
+    }
+  },
+  "mod4/l2": {
+    name:{en:"Lists, links and image alt",ar:"القوائم والروابط و alt"},
+    n:4,
+    make:function(k){
+      var P=[
+        {items:["Books","Music","Football"], alt:"a blue square", links:2},
+        {items:["Tea","Coffee","Milk","Bread"], alt:"a red square", links:3},
+        {items:["Meknes","Fes","Rabat"], alt:"a green square", links:2},
+        {items:["Monday","Friday"], alt:"a purple square", links:1}
+      ][k%4];
+      return {
+        task:{en:"A list with "+P.items.length+" items ("+P.items.join(", ")+"), "+P.links+" real https link(s), and the image alt must describe it as: "+P.alt, ar:"قائمة فيها "+P.items.length+" عناصر ("+P.items.join("، ")+")، و"+P.links+" رابط https حقيقي، ووصف الصورة alt يجب أن يكون: "+P.alt},
+        start:{html:"<h2>Three sites I use</h2>\n<ul>\n  <li>One</li>\n</ul>\n<a href='https://example.com'>Example site</a>\n<img src=\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><rect width='120' height='60' fill='%234338ca'/></svg>\" alt=\"\">", css:"body{font-family:sans-serif;padding:12px} img{display:block;margin-top:8px;border-radius:8px}", js:""},
+        checks:[
+          {en:"The list needs "+P.items.length+" <li> items, and must name: "+P.items.join(", "), ar:"القائمة تحتاج "+P.items.length+" عناصر <li>، وتذكر: "+P.items.join("، "), ok:function(d){var t=d.body.textContent.toLowerCase();return d.querySelectorAll("ul li").length>=P.items.length && P.items.every(function(x){return t.indexOf(x.toLowerCase())>=0;});}},
+          {en:"There must be "+P.links+" link(s) starting with https://", ar:"يجب أن يوجد "+P.links+" رابط يبدأ بـ https://", ok:function(d){return d.querySelectorAll("a[href^='https://']").length>=P.links;}},
+          {en:"The image alt must say: "+P.alt, ar:"وصف الصورة alt يجب أن يقول: "+P.alt, ok:function(d){var i=d.querySelector("img");return !!i && (i.getAttribute("alt")||"").toLowerCase().indexOf(P.alt.toLowerCase())>=0;}}
+        ]
+      };
+    }
+  },
+  "mod4/l3": {
+    name:{en:"The box model on .card",ar:"نموذج الصندوق على .card"},
+    n:4,
+    make:function(k){
+      var P=[{p:16,r:12},{p:24,r:8},{p:20,r:20},{p:12,r:4}][k%4];
+      return {
+        task:{en:"Give .card a padding of "+P.p+"px, a border-radius of "+P.r+"px, and a 1px solid border.", ar:"أعطِ .card حشوًا "+P.p+"px، وزوايا مدوّرة "+P.r+"px، وإطارًا 1px solid."},
+        start:{html:"<div class='card'>\n  <h2>Nabil</h2>\n  <p>Future full-stack developer.</p>\n</div>", css:"body{font-family:sans-serif;padding:12px;background:#eef2ff}\n.card{background:#fff}", js:""},
+        checks:[
+          {en:"padding on .card must be "+P.p+"px", ar:"الحشو في .card يجب أن يكون "+P.p+"px", ok:function(d,w){var c=d.querySelector(".card");return !!c && w.getComputedStyle(c).paddingTop===P.p+"px";}},
+          {en:"border-radius on .card must be "+P.r+"px", ar:"الزوايا في .card يجب أن تكون "+P.r+"px", ok:function(d,w){var c=d.querySelector(".card");return !!c && w.getComputedStyle(c).borderTopLeftRadius===P.r+"px";}},
+          {en:".card needs a visible 1px solid border", ar:".card يحتاج إطارًا مرئيًا 1px solid", ok:function(d,w){var c=d.querySelector(".card");if(!c)return false;var s=w.getComputedStyle(c);return s.borderTopStyle!=="none" && parseFloat(s.borderTopWidth)>=1;}}
+        ]
+      };
+    }
+  },
+  "mod4/l4": {
+    name:{en:"Flex row and a media query",ar:"سطر مرن واستعلام إعلامي"},
+    n:4,
+    make:function(k){
+      var P=[{g:12,bp:600},{g:20,bp:480},{g:8,bp:700},{g:16,bp:600}][k%4];
+      return {
+        task:{en:"Make .row a flex row with gap:"+P.g+"px, and add @media (max-width:"+P.bp+"px) that turns it into a column. Use the 📱/🖥 buttons to see the difference.", ar:"اجعل .row سطرًا مرنًا بمسافة "+P.g+"px، وأضف @media (max-width:"+P.bp+"px) تحوّله إلى عمود. استعمل الزرّين 📱/🖥 لترى الفرق."},
+        start:{html:"<div class='row'>\n  <div class='box'>One</div>\n  <div class='box'>Two</div>\n  <div class='box'>Three</div>\n</div>", css:"body{font-family:sans-serif;padding:12px}\n.box{background:#4338ca;color:#fff;padding:16px;border-radius:10px}", js:""},
+        checks:[
+          {en:".row must be display:flex", ar:".row يجب أن يكون display:flex", ok:function(d,w){var r=d.querySelector(".row");return !!r && w.getComputedStyle(r).display==="flex";}},
+          {en:"The gap must be "+P.g+"px", ar:"المسافة يجب أن تكون "+P.g+"px", ok:function(d,w){var r=d.querySelector(".row");if(!r)return false;var g=w.getComputedStyle(r).gap||w.getComputedStyle(r).columnGap;return g===P.g+"px";}},
+          {en:"A media query at max-width:"+P.bp+"px must set flex-direction:column", ar:"استعلام إعلامي عند max-width:"+P.bp+"px يجب أن يضع flex-direction:column", ok:function(d){var st=d.querySelectorAll("style");for(var i=0;i<st.length;i++){var sh=st[i].sheet;if(!sh)continue;var rules=sh.cssRules||[];for(var j=0;j<rules.length;j++){var r=rules[j];if(r.type===4 && (r.conditionText||"").indexOf(String(P.bp))>=0){var inner=r.cssRules||[];for(var m=0;m<inner.length;m++){if(/flex-direction/.test(inner[m].cssText||"")&&/column/.test(inner[m].cssText||""))return true;}}}}return false;}}
+        ]
+      };
+    }
+  },
+  "mod4/l5": {
+    name:{en:"A form that works",ar:"استمارة تعمل"},
+    n:4,
+    make:function(k){
+      var P=[{f:["name","email"], t:"email"},{f:["full name","email"], t:"email"},{f:["name","email","phone"], t:"email"},{f:["email"], t:"email"}][k%4];
+      return {
+        task:{en:"A form with "+P.f.length+" labelled field(s): "+P.f.join(", ")+". The email field must be type=\"email\", every field required, and a submit button.", ar:"استمارة فيها "+P.f.length+" حقلًا مع عنوان: "+P.f.join("، ")+". حقل البريد type=\"email\"، كل الحقول required، وزرّ إرسال."},
+        start:{html:"<form>\n  <p>\n    <label for='name'>Your name</label><br>\n    <input id='name' type='text'>\n  </p>\n</form>", css:"body{font-family:sans-serif;padding:12px}\ninput{padding:10px;border:1px solid #ccc;border-radius:8px;width:100%;margin-top:4px}", js:""},
+        checks:[
+          {en:"There must be an email field with type=\"email\"", ar:"يجب أن يوجد حقل بريد بـ type=\"email\"", ok:function(d){return !!d.querySelector("input[type=email]");}},
+          {en:"Every field needs a <label for> that matches its id", ar:"كل حقل يحتاج <label for> يطابق الـ id", ok:function(d){var ins=d.querySelectorAll("input:not([type=checkbox])");return ins.length>=P.f.length && Array.prototype.every.call(ins,function(i){return i.id && d.querySelector("label[for='"+i.id+"']");});}},
+          {en:"Every field must be required", ar:"كل الحقول يجب أن تكون required", ok:function(d){var ins=d.querySelectorAll("input:not([type=checkbox])");return ins.length>0 && Array.prototype.every.call(ins,function(i){return i.hasAttribute("required");});}},
+          {en:"Add a submit button inside the form", ar:"أضف زرّ إرسال داخل الاستمارة", ok:function(d){return !!d.querySelector("form button, form input[type=submit]");}}
+        ]
+      };
+    }
+  },
+  "mod4/l6": {
+    name:{en:"Your card page",ar:"صفحة بطاقتك"},
+    n:4,
+    make:function(k){
+      var P=[
+        {h:"Nabil English Lessons", o:"Private lessons for beginners", link:"nabil@example.com"},
+        {h:"Atlas Bike Repair", o:"Bikes fixed at your home", link:"bike@example.com"},
+        {h:"Cafe Amal", o:"Coffee and msemen in Meknes", link:"cafe@example.com"},
+        {h:"My Portfolio", o:"Pages I built this month", link:"me@example.com"}
+      ][k%4];
+      return {
+        task:{en:"Build the card: <h1> says \""+P.h+"\", a <p> says \""+P.o+"\", an image with real alt, and a mailto link to "+P.link+". Keep .row and .card.", ar:"ابنِ البطاقة: <h1> يقول «"+P.h+"»، و<p> يقول «"+P.o+"»، وصورة بـ alt حقيقي، ورابط mailto إلى "+P.link+". أبقِ .row و.card."},
+        start:{html:"<div class='row'>\n  <div class='card'>\n    <img src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'140\\' height=\\'140\\'><rect width=\\'140\\' height=\\'140\\' fill=\\'%234338ca\\'/><text x=\\'70\\' y=\\'78\\' font-size=\\'16\\' fill=\\'white\\' text-anchor=\\'middle\\'>photo</text></svg>' alt=''>\n    <h1>Your name</h1>\n    <p>Future full-stack developer.</p>\n  </div>\n</div>", css:"body{font-family:sans-serif;padding:16px;background:#f4f5fb}\n.row{display:flex;gap:12px}\n.card{background:#fff;padding:16px;border-radius:12px}", js:""},
+        checks:[
+          {en:"The <h1> must say: "+P.h, ar:"الـ <h1> يجب أن يقول: "+P.h, ok:function(d){var h=d.querySelector("h1");return !!h && h.textContent.toLowerCase().indexOf(P.h.toLowerCase())>=0;}},
+          {en:"The <p> must say: "+P.o, ar:"الـ <p> يجب أن يقول: "+P.o, ok:function(d){var p=d.querySelector("p");return !!p && p.textContent.toLowerCase().indexOf(P.o.toLowerCase())>=0;}},
+          {en:"The image needs a real alt description", ar:"الصورة تحتاج وصف alt حقيقيًا", ok:function(d){var i=d.querySelector("img");return !!i && (i.getAttribute("alt")||"").trim().length>=3;}},
+          {en:"Add a mailto link to "+P.link, ar:"أضف رابط mailto إلى "+P.link, ok:function(d){var a=d.querySelector("a[href^='mailto:']");return !!a && a.getAttribute("href").toLowerCase().indexOf(P.link.toLowerCase())>=0;}}
+        ]
+      };
+    }
+  }
+};
 /* ======================= ENGINE v2 (sidebar, certificates, PDF) ======================= */
 (function(){
 "use strict";
-var KEY = "ista-dd-v2";
+var KEY = "course-v3";
 var STORE = {
   get: function(k){
     try{ if(window.Android && window.Android.getPref){ var v=window.Android.getPref(k); if(v) return v; } }catch(e){}
@@ -426,8 +607,8 @@ var activeBox = null;
 function load(){
   try{ var r = STORE.get(KEY); if(r) return JSON.parse(r); }catch(e){}
   var old = null;
-  try{ old = JSON.parse(STORE.get("ista-dd-v1")||"null"); }catch(e){}
-  var base = {code:{},done:{},quiz:{},certs:{},last:null,name:"\u0646\u0628\u064a\u0644 \u0627\u0631\u0642\u064a\u0642\u064a"};
+  try{ old = JSON.parse(STORE.get("course-v1")||"null"); }catch(e){}
+  var base = {code:{},done:{},quiz:{},certs:{},prac:{},last:null,name:"\u0646\u0628\u064a\u0644 \u0627\u0631\u0642\u064a\u0642\u064a"};
   if(old && old.done){ base.done = old.done; base.code = old.code || {}; base.quiz = old.quiz || {}; base.last = old.last || null; }
   return base;
 }
@@ -437,17 +618,21 @@ function ar(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
 function $(sel,root){ return (root||document).querySelector(sel); }
 function $$(sel,root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
 
+function allModulesFlat(){ var out=[]; COURSE.years.forEach(function(y){ y.modules.forEach(function(m){ out.push(m); }); }); return out; }
+function modNo(mid){ var ms=allModulesFlat(); for(var i=0;i<ms.length;i++){ if(ms[i].id===mid) return i+1; } return 0; }
+function prac(key){ if(!S.prac) S.prac={}; if(!S.prac[key]) S.prac[key]={v:0,streak:0,done:false}; return S.prac[key]; }
+function lessonDone(mid,lid){ var p=S.prac&&S.prac[mid+"/"+lid]; return !!(p && p.done); }
 function allModules(){ var out=[]; COURSE.years.forEach(function(y){ y.modules.forEach(function(m){ out.push(m); }); }); return out; }
 function modMeta(id){ var ms=allModules(); for(var i=0;i<ms.length;i++){ if(ms[i].id===id) return ms[i]; } return null; }
 function modData(id){ return COURSE.modules[id] || null; }
 function lessonById(mid,lid){ var m=modData(mid); if(!m) return null; for(var i=0;i<m.lessons.length;i++){ if(m.lessons[i].id===lid) return m.lessons[i]; } return null; }
 function totalLessons(){ var t=0; Object.keys(COURSE.modules).forEach(function(k){ t += COURSE.modules[k].lessons.length; }); return t; }
-function doneCount(){ return Object.keys(S.done).filter(function(k){ return S.done[k] && k.indexOf("ex:")!==0; }).length; }
+function doneCount(){ var n=0; Object.keys(COURSE.modules).forEach(function(mid){ COURSE.modules[mid].lessons.forEach(function(l){ if(lessonDone(mid,l.id)) n++; }); }); return n; }
 function pct(){ var t=totalLessons(); return t ? Math.round(doneCount()*100/t) : 0; }
 function quizPassed(mid){ var q=S.quiz[mid]; return !!(q && q.best>=6); }
 function modDone(mid){
   var m=modData(mid); if(!m) return false;
-  var all = m.lessons.every(function(l){ return S.done[mid+"/"+l.id]; });
+  var all = m.lessons.every(function(l){ return lessonDone(mid,l.id); });
   return all && quizPassed(mid);
 }
 
@@ -543,14 +728,14 @@ function certImage(mid){
     x.direction = rtl ? "rtl" : "ltr";
     x.fillText(txt, W/2, y);
   }
-  mid_line("ISTA  ·  DÉVELOPPEMENT DIGITAL","22px sans-serif","#6b7280",205,false);
+  mid_line("FULL-STACK WEB DEVELOPMENT","22px sans-serif","#6b7280",205,false);
   mid_line("CERTIFICATE OF COMPLETION","bold 56px sans-serif","#4338ca",300,false);
   mid_line("This certifies that","26px sans-serif","#5b6478",382,false);
   var isAr = /[\u0600-\u06FF]/.test(c.name);
   mid_line(c.name, "bold "+(isAr?74:66)+"px sans-serif", "#12172b", 492, isAr);
-  mid_line("has completed Year "+lv.year+", Module "+lv.n+"  ·  "+mid,"bold 30px sans-serif","#4338ca",584,false);
+  mid_line("has completed Module "+modNo(mid)+" of the full-stack web development course","bold 28px sans-serif","#4338ca",584,false);
   mid_line(meta.fr,"28px sans-serif","#3a4152",636,false);
-  mid_line("of the OFPPT programme Développement Digital (Technicien Spécialisé)","21px sans-serif","#6b7280",692,false);
+  mid_line("Lessons, live code practice, exercises and a final test — all completed","21px sans-serif","#6b7280",692,false);
   mid_line("Module quiz passed with "+c.score+"/10","22px sans-serif","#4b5563",742,false);
   x.direction="ltr"; x.textAlign="left"; x.font="22px sans-serif"; x.fillStyle="#4b5563";
   x.fillText("Date: "+prettyDate(c.date), 140, 1000);
@@ -570,7 +755,7 @@ function b64FromBytes(bytes){
   return btoa(out);
 }
 function savePDF(mid){
-  var bytes = certPDF(mid), name = "ISTA-"+mid+"-certificate.pdf";
+  var bytes = certPDF(mid), name = "module-"+modNo(mid)+"-certificate.pdf";
   if(window.Android && window.Android.savePdf){ window.Android.savePdf(b64FromBytes(bytes), name); return "android"; }
   var blob = new Blob([bytes],{type:"application/pdf"});
   var url = URL.createObjectURL(blob);
@@ -642,7 +827,7 @@ function initPlay(box){
   });
   setDev(box,"desk");
   $(".run",box).addEventListener("click", function(){ runPlay(box); });
-  $(".chk",box).addEventListener("click", function(){ checkPlay(box); });
+  $(".chk",box).addEventListener("click", function(){ checkPlay(box, box.__practice); });
   runPlay(box);
 }
 function readCode(box){ var o={html:"",css:"",js:""}; $$(".ed",box).forEach(function(ta){ o[ta.getAttribute("data-lang")]=ta.value; }); return o; }
@@ -654,7 +839,7 @@ function runPlay(box){
   $(".prev",box).srcdoc = docFor(c.html,c.css,c.js);
   $(".res",box).innerHTML="";
 }
-function checkPlay(box){
+function checkPlay(box, practice){
   var key = box.getAttribute("data-key"), tpl = box.__tpl, c = readCode(box);
   S.code[key]=c; save();
   activeBox=null;
@@ -678,14 +863,30 @@ function checkPlay(box){
       var html="";
       if(err) html += '<div class="msg bad"><b>Your JavaScript throws an error:</b><br>'+esc(err)+ar("الشيفرة فيها خطأ يمنعها من العمل: "+err)+'</div>';
       if(!fails.length && !err){
+        if(practice){
+          var st=prac(practice.mid+"/"+practice.lid);
+          st.streak=(st.streak||0)+1;
+          if(st.streak>=3){ st.done=true; st.streak=3; }
+          st.v=(st.v||0)+1;
+          save();
+          document.body.removeChild(holder);
+          renderPractice(practice.mid,practice.lid,null);
+          updateBar(); side(practice.mid);
+          return;
+        }
         html += '<div class="msg good"><b>Passed.</b> Everything the exercise asked for is in your code.'+ar("ناجح. كل ما طلبه التمرين موجود في شيفرتك.")+'</div>';
-        S.done["ex:"+key]=true; save();
       } else {
         html += '<div class="msg bad"><b>Not yet — '+fails.length+' thing'+(fails.length>1?'s':'')+' to fix:</b><ul>'+
           fails.map(function(x){ return "<li>"+esc(x.en)+ar(x.ar)+"</li>"; }).join("")+'</ul></div>';
       }
       res.innerHTML=html;
       document.body.removeChild(holder);
+      if(practice && fails.length){
+        var st2=prac(practice.mid+"/"+practice.lid);
+        st2.streak=0; st2.v=(st2.v||0)+1; save();
+        renderPractice(practice.mid,practice.lid,fails);
+        side(practice.mid);
+      }
       updateBar();
     },150);
   };
@@ -696,14 +897,14 @@ function checkPlay(box){
 function header(title){ $("#crt").textContent=title; updateBar(); }
 function updateBar(){ var p=pct(); $("#pct").textContent=p+"%"; $("#barfill").style.width=p+"%"; }
 function side(activeId){
-  var h = '<div class="sidehead">Développement Digital<div class="sub">OFPPT · Technicien Spécialisé · 2 years</div></div>';
+  var h = '<div class="sidehead">'+esc(COURSE_TITLE)+'<div class="sub">16 modules · first page to deployment</div></div>';
   COURSE.years.forEach(function(y){
     h += '<div class="sidegroup">'+esc(y.label.split("·")[0].trim())+'</div>';
     y.modules.forEach(function(m){
       var ready = m.state==="ready";
       var cls = "sidemod"+(ready?" ready":"")+(modDone(m.id)?" done":"")+(m.id===activeId?" on":"");
       h += '<button class="'+cls+'" data-go="#/m/'+m.id+'"><span class="tick">'+(modDone(m.id)?"✓":"")+'</span>'+
-           '<span class="lbl">'+esc(m.id)+'<small>'+esc(m.en)+'</small></span>'+
+           '<span class="lbl">Module '+modNo(m.id)+'<small>'+esc(m.en)+'</small></span>'+
            (ready?'':'<span class="st">soon</span>')+'</button>';
     });
   });
@@ -719,15 +920,15 @@ function openDrawer(open){ $("#side").classList.toggle("open",open); $("#scrim")
 
 /* ---------- views ---------- */
 function viewHome(){
-  header("Développement Digital");
+  header(COURSE_TITLE);
   side(null);
   var h = '<div class="hero">';
-  h += '<span class="tag">OFPPT · Technicien Spécialisé</span>';
-  h += '<h1>Développement Digital</h1>'+ar("التطوير الرقمي — مسلك الويب فول ستاك");
-  h += '<p>The real Moroccan ISTA programme, in short lessons you can do on a phone, with a code playground that runs inside the page.</p>';
-  h += ar("برنامج التكوين المهني المغربي الحقيقي، في دروس قصيرة على هاتفك، مع محرّر شيفرة يعمل داخل الصفحة.");
+
+  h += '<h1>'+esc(COURSE_TITLE)+'</h1>'+ar(COURSE_TITLE_AR);
+  h += '<p>A full-stack web development course in short lessons you can do on a phone, with a code playground that runs inside the page.</p>';
+  h += ar("مسار تطوير ويب فول ستاك في دروس قصيرة على هاتفك، مع محرّر شيفرة يعمل داخل الصفحة.");
   var last=S.last;
-  var label="Start with Module 1 · M101", go="#/l/M101/l1";
+  var label="Start with Module 1", go="#/l/mod1/l1";
   if(last && lessonById(last.m,last.l)){ label="Continue · "+last.m+" · "+lessonById(last.m,last.l).title; go="#/l/"+last.m+"/"+last.l; }
   h += '<button class="btn" data-go="'+go+'">▶ '+esc(label)+'</button>';
   h += '<div class="small">'+doneCount()+' of '+totalLessons()+' lessons done · '+Object.keys(S.certs||{}).length+' certificate(s) · progress saved on this phone</div>';
@@ -739,7 +940,7 @@ function viewHome(){
       var lessons = ready ? modData(m.id).lessons.length : 0;
       var done = ready ? modData(m.id).lessons.filter(function(l){ return S.done[m.id+"/"+l.id]; }).length : 0;
       h += '<button class="card" data-go="#/m/'+m.id+'">';
-      h += '<div class="top"><span class="code">'+m.id+'</span><h3>'+esc(m.fr)+'</h3>'+(modDone(m.id)?'<span class="tag ok">✓ done</span>':'')+'</div>';
+      h += '<div class="top"><span class="code">Module '+modNo(m.id)+'</span><h3>'+esc(m.fr)+'</h3>'+(modDone(m.id)?'<span class="tag ok">✓ done</span>':'')+'</div>';
       h += '<div class="en">'+esc(m.en)+'</div>';
       h += '<div class="meta">'+esc(m.hours)+(ready?' · '+lessons+' lessons · '+done+' done':' · not built yet')+'</div>';
       if(ready) h += '<div class="meta"><span class="tag ok">Ready</span>'+(quizPassed(m.id)?' <span class="tag ok">quiz '+S.quiz[m.id].best+'/10</span>':'')+'</div>';
@@ -748,8 +949,7 @@ function viewHome(){
     });
     h += '<div class="card"><div class="meta"><b>Also in '+(yi===0?'year 1':'year 2')+':</b> '+esc(yi===0?COURSE.transversal.y1:COURSE.transversal.y2)+'</div>'+ar(yi===0?COURSE.transversal.y1Ar:COURSE.transversal.y2Ar)+'</div>';
   });
-  h += '<div class="card"><div class="meta"><b>Where this comes from:</b> the OFPPT filière <i>Développement Digital</i> (Technicien Spécialisé): tronc commun M101–M108, then the option Web Full Stack M201–M208. Hours are the published module hours; they differ by a few hours between the ISTA and CMC versions.</div>';
-  h += ar("المصدر: مسلك «التطوير الرقمي» في التكوين المهني: جذع مشترك M101–M108 ثم مسلك الويب فول ستاك M201–M208. الساعات هي الساعات المنشورة، وتختلف قليلًا بين نسخة ISTA ونسخة مدن المهن والكفاءات.")+'</div>';
+  h += '<div class="card"><div class="meta"><b>How it works:</b> sixteen modules in order, from the first page to deployment. Every lesson ends with practice you have to pass, and every module ends with a test out of 10.</div>'+ar("كيف يعمل: ست عشرة وحدة بالترتيب، من أول صفحة إلى النشر. كل درس ينتهي بتمارين يجب النجاح فيها، وكل وحدة تنتهي باختبار من 10.")+'</div>';
   $("#app").innerHTML=h;
 }
 
@@ -757,17 +957,17 @@ function viewModule(mid){
   var meta=modMeta(mid); if(!meta){ location.hash="#/"; return; }
   var m=modData(mid);
   header(mid+" · "+meta.en); side(mid);
-  var lv0=levelOf(mid); var h='<div class="small">Year '+lv0.year+' · Module '+lv0.n+' · '+esc(mid)+' · '+esc(meta.hours)+'</div>';
+  var h='<div class="small">Module '+modNo(mid)+' · '+esc(meta.hours)+'</div>';
   h+='<h1>'+esc(meta.fr)+'</h1>'+ar(meta.en);
   if(!m){
     h+='<div class="card"><b>This module is in the official programme, but not built yet.</b>'+ar("هذه الوحدة في البرنامج الرسمي، لكنها غير جاهزة بعد.")+'</div>';
     h+='<h2>What it covers</h2><div class="card"><ul class="plain">'+meta.covers.map(function(c){ return "<li>"+esc(c.en)+ar(c.ar)+"</li>"; }).join("")+'</ul></div>';
-    h+='<button class="btn ghost" data-go="#/l/M101/l1">Open Level 1 (M101) instead</button>';
+    h+='<button class="btn ghost" data-go="#/l/mod1/l1">Open Module 1 instead</button>';
     $("#app").innerHTML=h; return;
   }
   h+='<h2>Lessons</h2>';
   m.lessons.forEach(function(l,i){
-    var done=!!S.done[mid+"/"+l.id];
+    var done=lessonDone(mid,l.id);
     h+='<button class="lessonrow'+(done?' done':'')+'" data-go="#/l/'+mid+'/'+l.id+'"><span class="num">'+(done?'✓':(i+1))+'</span><span class="t">'+esc(l.title)+'<div class="ar">'+esc(l.titleAr)+'</div></span><span class="m">'+l.min+' min</span></button>';
   });
   h+='<h2>Quiz</h2>';
@@ -787,11 +987,11 @@ function viewModule(mid){
 function viewLesson(mid,lid){
   var meta=modMeta(mid), l=lessonById(mid,lid);
   if(!l){ location.hash="#/m/"+mid; return; }
-  header(mid+" · Lesson "+l.id.replace("l","")); side(mid);
+  header("Module "+modNo(mid)+" · Lesson "+l.id.replace("l","")); side(mid);
   S.last={m:mid,l:lid}; save();
   var play=null;
   l.blocks.forEach(function(b){ if(b.t==="play" && !play) play=b; });
-  var h='<div class="small">'+esc(mid)+' · '+esc(meta.en)+' · '+l.min+' min</div>';
+  var h='<div class="small">Module '+modNo(mid)+' · '+esc(meta.en)+' · '+l.min+' min</div>';
   h+='<h1>'+esc(l.title)+'</h1>'+ar(l.titleAr);
   var left="", right="";
   l.blocks.forEach(function(b){
@@ -799,28 +999,69 @@ function viewLesson(mid,lid){
     else if(b.t==="ul") left+='<ul class="plain">'+b.items.map(function(i){ return "<li>"+esc(i.en)+ar(i.ar)+"</li>"; }).join("")+'</ul>';
     else if(b.t==="note") left+='<blockquote>'+esc(b.en)+ar(b.ar)+'</blockquote>';
     else if(b.t==="play" && b===play){
-      right+='<div class="task"><div class="t">Your turn</div>'+esc(b.task.en)+ar(b.task.ar)+'</div>';
-      right+='<div class="play" data-key="'+b.key+'" id="play-'+b.key+'">';
+      right+='<div class="task"><div class="t">Try it</div>'+esc(b.task.en)+ar(b.task.ar)+'</div>';
+      right+='<div class="play" data-key="try:'+b.key+'" id="play-'+b.key+'">';
       right+='<div class="head"><button class="tab on" data-lang="html">HTML</button><button class="tab" data-lang="css">CSS</button><button class="tab" data-lang="js">JS</button><span style="flex:1"></span><button class="tab dev on" data-w="desk" title="Desktop width">🖥</button><button class="tab dev" data-w="phone" title="Phone width">📱</button></div>';
       right+='<textarea class="ed" data-lang="html" spellcheck="false"></textarea>';
       right+='<textarea class="ed" data-lang="css" spellcheck="false" style="display:none"></textarea>';
       right+='<textarea class="ed" data-lang="js" spellcheck="false" style="display:none"></textarea>';
       right+='<div class="prevwrap"><iframe class="prev" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></div>';
-      right+='<div class="foot"><button class="btn small run">▶ Run</button><button class="btn small green chk">Check my work</button></div>';
+      right+='<div class="foot"><button class="btn small run">▶ Run</button></div>';
       right+='<div class="res"></div></div>';
     }
   });
-  h += play ? '<div class="cols"><div class="coltext">'+left+'</div><div class="colplay">'+right+'</div></div>' : left;
+  h += '<div class="cols"><div class="coltext">'+left+'</div><div class="colplay">'+right+'<div id="prac"></div></div></div>';
+  h += '<div id="lessonfoot"></div>';
+  $("#app").innerHTML=h;
+  if(play){ var box=document.getElementById("play-"+play.key); if(box){ box.__tpl={start:play.start,checks:[]}; initPlay(box); } }
+  renderPractice(mid,lid,null);
+}
+
+function renderPractice(mid,lid,msgs){
+  var key=mid+"/"+lid, st=prac(key), drill=DRILLS[key], box=$("#prac");
+  if(!box) return;
+  if(!drill){ box.innerHTML=""; if($("#lessonfoot")) $("#lessonfoot").innerHTML=""; return; }
+  var v=drill.make(st.v % drill.n);
+  var dots="";
+  for(var i=0;i<3;i++){ dots += '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;background:'+(i<st.streak?"#059669":"#d7dbea")+'"></span>'; }
+  var h='<div class="task" style="background:#eef2ff"><div class="t">Practice · '+esc(drill.name.en)+'</div>'+esc(v.task.en)+ar(v.task.ar)+'</div>';
+  h+='<div style="margin:6px 0 10px"><span class="small">Right in a row: </span>'+dots+'<span class="small"> (3 to pass)</span></div>';
+  if(msgs && msgs.length){
+    h+='<div class="msg bad"><b>Not right yet — '+msgs.length+' thing'+(msgs.length>1?'s':'')+' to fix:</b><ul>'+msgs.map(function(x){return "<li>"+esc(x.en)+ar(x.ar)+"</li>";}).join("")+'</ul></div>';
+  } else if(st.done){
+    h+='<div class="msg good"><b>Practice passed.</b> Three right in a row on this objective.'+ar("ناجح. ثلاث إجابات صحيحة متتالية في هذا الهدف.")+'</div>';
+  } else if(st.streak>0){
+    h+='<div class="msg good"><b>Correct.</b> '+(3-st.streak)+' more in a row like this.'+ar("صحيح. باقي "+(3-st.streak)+" متتالية مثل هذه.")+'</div>';
+  }
+  h+='<div class="play" data-key="prac:'+key+':'+st.v+'" id="pracplay">';
+  h+='<div class="head"><button class="tab on" data-lang="html">HTML</button><button class="tab" data-lang="css">CSS</button><button class="tab" data-lang="js">JS</button><span style="flex:1"></span><button class="tab dev on" data-w="desk">🖥</button><button class="tab dev" data-w="phone">📱</button></div>';
+  h+='<textarea class="ed" data-lang="html" spellcheck="false"></textarea>';
+  h+='<textarea class="ed" data-lang="css" spellcheck="false" style="display:none"></textarea>';
+  h+='<textarea class="ed" data-lang="js" spellcheck="false" style="display:none"></textarea>';
+  h+='<div class="prevwrap"><iframe class="prev" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></div>';
+  h+='<div class="foot"><button class="btn small run">▶ Run</button><button class="btn small green chk">Check my answer</button></div>';
+  h+='<div class="res"></div></div>';
+  box.innerHTML=h;
+
+  var pb=document.getElementById("pracplay");
+  pb.__tpl={start:v.start, checks:v.checks};
+  pb.__practice={mid:mid,lid:lid};
+  initPlay(pb);
+
+  var done=st.done;
+  var foot='<hr>';
+  if(done){
+    foot+='<div class="msg good"><b>Lesson done.</b> Practice passed, so this lesson counts.'+ar("الدرس مكتمل. نجحت في التمارين، فيُحسب هذا الدرس.")+'</div>';
+  } else {
+    foot+='<div class="small">This lesson counts only when you pass the practice: three right in a row. There is no button to skip it.</div>'+ar("يُحسب الدرس فقط عندما تنجح في التمارين: ثلاث إجابات صحيحة متتالية. لا يوجد زرّ للتخطي.");
+  }
   var idx=-1; modData(mid).lessons.forEach(function(x,i){ if(x.id===lid) idx=i; });
   var next=modData(mid).lessons[idx+1];
-  h+='<hr>';
-  h+='<button class="btn '+(S.done[mid+"/"+lid]?'grey':'')+'" id="markdone">'+(S.done[mid+"/"+lid]?'✓ Lesson done':'Mark this lesson done')+'</button>';
-  h+= next ? '<button class="btn ghost" data-go="#/l/'+mid+'/'+next.id+'">Next lesson: '+esc(next.title)+' →</button>'
-           : '<button class="btn ghost" data-go="#/q/'+mid+'">Go to the quiz →</button>';
-  h+='<button class="btn ghost" data-go="#/m/'+mid+'">Back to module</button>';
-  $("#app").innerHTML=h;
-  if(play){ var box=document.getElementById("play-"+play.key); if(box){ box.__tpl=play; initPlay(box); } }
-  $("#markdone").addEventListener("click", function(){ S.done[mid+"/"+lid]=!S.done[mid+"/"+lid]; save(); render(); });
+  var nx = next ? "#/l/"+mid+"/"+next.id : "#/q/"+mid;
+  var nxLabel = next ? "Next lesson: "+esc(next.title)+" →" : "Go to the module test →";
+  foot+='<button class="btn ghost" '+(done?'data-go="'+nx+'"':'disabled style="opacity:.45"')+'>'+nxLabel+'</button>';
+  foot+='<button class="btn ghost" data-go="#/m/'+mid+'">Back to module</button>';
+  if($("#lessonfoot")) $("#lessonfoot").innerHTML=foot;
 }
 
 function viewQuiz(mid){
