@@ -85,6 +85,7 @@ ul.plain li{margin:6px 0}
 .tab{background:#1e293b;color:#cbd5e1;border:0;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
 .tab.on{background:#4338ca;color:#fff}
 .play textarea{width:100%;min-height:120px;border:0;background:#0f172a;color:#e2e8f0;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.5;resize:vertical;display:block;outline:none;tab-size:2}
+.play .prevwrap{overflow:hidden;background:#fff;height:180px}
 .play iframe{width:100%;min-height:170px;border:0;background:#fff;display:block}
 .play .foot{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fafbff}
 .play .foot .btn{margin:0;flex:1}
@@ -594,16 +595,20 @@ window.addEventListener("message", function(ev){
 });
 function setDev(box,mode){
   var f=$(".prev",box); if(!f) return;
+  var wrap=f.parentElement;
+  var avail=(wrap.clientWidth||box.clientWidth||360);
   if(mode==="phone"){
+    f.style.transform=""; f.style.transformOrigin="";
     f.style.width="390px"; f.style.maxWidth="100%"; f.style.margin="0 auto";
-    f.style.transform=""; f.style.transformOrigin=""; f.style.marginBottom=""; f.style.height="";
+    f.style.height="180px"; f.style.display="block";
+    wrap.style.height="180px"; wrap.style.overflow="hidden";
   } else {
-    var w=(box.clientWidth||360)-2, sc=Math.min(1, w/900);
+    var sc=Math.min(1, avail/900);
     f.style.width="900px"; f.style.maxWidth="none"; f.style.margin="0";
-    f.style.transform="scale("+sc.toFixed(3)+")"; f.style.transformOrigin="top left";
-    f.style.height="190px"; f.style.marginBottom=(-(190*(1-sc)).toFixed(0))+"px";
+    f.style.transform="scale("+sc.toFixed(4)+")"; f.style.transformOrigin="top left";
+    f.style.height="200px"; f.style.display="block";
+    wrap.style.height=Math.round(200*sc)+"px"; wrap.style.overflow="hidden";
   }
-  f.style.display="block";
 }
 function initPlay(box){
   var key = box.getAttribute("data-key");
@@ -797,7 +802,7 @@ function viewLesson(mid,lid){
       right+='<textarea class="ed" data-lang="html" spellcheck="false"></textarea>';
       right+='<textarea class="ed" data-lang="css" spellcheck="false" style="display:none"></textarea>';
       right+='<textarea class="ed" data-lang="js" spellcheck="false" style="display:none"></textarea>';
-      right+='<iframe class="prev" sandbox="allow-scripts allow-same-origin allow-modals"></iframe>';
+      right+='<div class="prevwrap"><iframe class="prev" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></div>';
       right+='<div class="foot"><button class="btn small run">▶ Run</button><button class="btn small green chk">Check my work</button></div>';
       right+='<div class="res"></div></div>';
     }
