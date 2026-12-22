@@ -7,102 +7,87 @@
 <title>ISTA Full Stack — Développement Digital</title>
 <style>
 :root{
-  --bg:#f4f5fb; --card:#ffffff; --ink:#12172b; --muted:#5b6478; --line:#e3e6f0;
+  --bg:#f4f5fb; --card:#fff; --ink:#12172b; --muted:#5b6478; --line:#e3e6f0;
   --brand:#4338ca; --brand2:#7c3aed; --accent:#f59e0b; --ok:#059669; --bad:#dc2626;
-  --radius:16px;
+  --radius:16px; --side:286px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{
-  background:var(--bg); color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-size:16px; line-height:1.5; padding-bottom:40px;
-}
-.wrap{max-width:720px;margin:0 auto;padding:0 14px}
-header.top{
-  position:sticky;top:0;z-index:20;
-  background:linear-gradient(120deg,#4338ca,#7c3aed 60%,#a855f7);
-  color:#fff;padding:10px 14px 12px;
-}
-header.top .row{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto}
-.iconbtn{
-  background:rgba(255,255,255,.18);border:0;color:#fff;font-size:20px;line-height:1;
-  width:38px;height:38px;border-radius:12px;cursor:pointer;flex:0 0 auto;
-}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+header.top{position:sticky;top:0;z-index:40;background:linear-gradient(120deg,#4338ca,#7c3aed 60%,#a855f7);color:#fff;padding:10px 14px 12px}
+header.top .row{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
+.iconbtn{background:rgba(255,255,255,.18);border:0;color:#fff;font-size:18px;line-height:1;width:38px;height:38px;border-radius:12px;cursor:pointer;flex:0 0 auto}
 .iconbtn:active{background:rgba(255,255,255,.34)}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.2px;flex:1;min-width:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;flex:1;min-width:0}
 .brand span#crt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
-.dot{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.25)}
+.dot{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.25);flex:0 0 auto}
 .pct{font-size:12px;font-weight:700;background:rgba(255,255,255,.18);padding:5px 9px;border-radius:999px}
-.bar{height:4px;background:rgba(255,255,255,.25)}
-.bar > div{height:4px;background:#fbbf24;width:0;transition:width .25s}
-main{padding-top:16px}
-h1{font-size:24px;line-height:1.25;margin:6px 0 4px}
-h2{font-size:19px;margin:22px 0 8px}
+.bar{height:4px;background:rgba(255,255,255,.25);position:sticky;top:60px;z-index:39}
+.bar>div{height:4px;background:#fbbf24;width:0;transition:width .25s}
+.shell{max-width:1100px;margin:0 auto;display:flex;align-items:flex-start}
+aside{width:var(--side);flex:0 0 var(--side);border-right:1px solid var(--line);background:#fff;min-height:calc(100vh - 64px);position:sticky;top:64px;max-height:calc(100vh - 64px);overflow:auto;padding:14px 10px 30px}
+.content{flex:1;min-width:0;padding:16px 14px 60px}
+@media(max-width:900px){
+  aside{position:fixed;left:0;top:0;bottom:0;z-index:60;transform:translateX(-105%);transition:transform .22s;max-height:none;padding-top:18px;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  aside.open{transform:none}
+  #scrim{display:none;position:fixed;inset:0;background:rgba(10,12,30,.45);z-index:55}
+  #scrim.on{display:block}
+  .content{padding:14px 12px 60px}
+}
+.sidehead{font-weight:800;font-size:14px;padding:6px 8px 10px;color:#1f2440}
+.sidehead .sub{font-weight:600;font-size:11px;color:var(--muted);margin-top:2px}
+.sidegroup{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8a90a6;padding:14px 8px 6px}
+.sidemod{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:8px;font:inherit;cursor:pointer;color:inherit}
+.sidemod:hover{background:#f2f3fb}
+.sidemod.on{background:#eef2ff}
+.sidemod .tick{width:18px;height:18px;border-radius:50%;border:1.5px solid #c9cde0;display:grid;place-items:center;font-size:10px;color:#fff;flex:0 0 auto}
+.sidemod.done .tick{background:var(--ok);border-color:var(--ok)}
+.sidemod.ready .tick{border-color:var(--brand)}
+.sidemod .lbl{flex:1;min-width:0;font-size:12.5px;font-weight:600;line-height:1.25}
+.sidemod .lbl small{display:block;font-weight:700;color:#8a90a6;font-size:10px}
+.sidemod .st{font-size:9.5px;font-weight:800;color:#92400e;background:#fef3c7;padding:2px 5px;border-radius:6px}
+h1{font-size:23px;line-height:1.25;margin:6px 0 4px}
+h2{font-size:18px;margin:20px 0 8px}
 h3{font-size:16px;margin:0}
 p{margin:8px 0}
 .ar{direction:rtl;text-align:right;color:#5b6478;font-size:15px;margin:2px 0 10px;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
-.hero{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;margin:4px 0 14px;
-}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:4px 0 14px}
 .hero h1{margin-top:0}
-.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
-  padding:4px 9px;border-radius:999px;background:#eef2ff;color:#4338ca}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#eef2ff;color:#4338ca}
 .tag.soon{background:#fef3c7;color:#92400e}
 .tag.ok{background:#d1fae5;color:#065f46}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:14px;margin:10px 0;display:block;text-decoration:none;color:inherit;
-}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0;display:block;text-decoration:none;color:inherit}
 button.card{width:100%;text-align:left;font:inherit;cursor:pointer}
-.card:active{border-color:#c7cbe0}
 .card .top{display:flex;align-items:center;gap:10px}
-.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:800;
-  background:#eef2ff;color:#4338ca;padding:3px 7px;border-radius:8px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:800;background:#eef2ff;color:#4338ca;padding:3px 7px;border-radius:8px}
 .card h3{flex:1;min-width:0}
-.card .fr{font-weight:700;font-size:15px}
 .card .en{color:var(--muted);font-size:13px;margin-top:2px}
 .card .meta{color:var(--muted);font-size:12px;margin-top:6px}
-.card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
-.card ul li{margin:3px 0}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:var(--brand);color:#fff;border:0;border-radius:12px;padding:13px 16px;
-  font-size:15px;font-weight:700;cursor:pointer;width:100%;margin:8px 0;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin:8px 0}
 .btn:active{filter:brightness(.94)}
 .btn.ghost{background:#eef2ff;color:#3730a3}
-.btn.small{width:auto;padding:9px 13px;font-size:13px;margin:0}
 .btn.green{background:var(--ok)}
 .btn.grey{background:#e5e7eb;color:#374151}
-.pill{font-size:12px;font-weight:700;color:var(--muted)}
-.lessonrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
-  border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;font:inherit;cursor:pointer}
-.lessonrow .num{width:30px;height:30px;border-radius:50%;background:#eef2ff;color:#4338ca;
-  display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
+.btn.gold{background:linear-gradient(120deg,#b45309,#f59e0b)}
+.btn.small{width:auto;padding:9px 13px;font-size:13px;margin:0}
+.lessonrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;font:inherit;cursor:pointer}
+.lessonrow .num{width:30px;height:30px;border-radius:50%;background:#eef2ff;color:#4338ca;display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
 .lessonrow.done .num{background:#d1fae5;color:#065f46}
 .lessonrow .t{flex:1;min-width:0;font-weight:600;font-size:14px}
 .lessonrow .m{font-size:11px;color:var(--muted);font-weight:600}
-blockquote{
-  margin:12px 0;padding:12px 14px;border-left:4px solid var(--accent);
-  background:#fffbeb;border-radius:0 12px 12px 0;font-size:14px
-}
+blockquote{margin:12px 0;padding:12px 14px;border-left:4px solid var(--accent);background:#fffbeb;border-radius:0 12px 12px 0;font-size:14px}
 ul.plain{margin:8px 0;padding-left:20px}
 ul.plain li{margin:6px 0}
-.play{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:14px 0;background:#fff}
+.cols{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:1000px){.cols{grid-template-columns:1fr 1fr;gap:20px}.cols .colplay{position:sticky;top:80px;align-self:start}}
+.play{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:10px 0;background:#fff}
 .play .head{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0f172a}
-.tab{background:#1e293b;color:#cbd5e1;border:0;border-radius:8px;padding:6px 11px;font-size:12px;
-  font-weight:700;cursor:pointer}
+.tab{background:#1e293b;color:#cbd5e1;border:0;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
 .tab.on{background:#4338ca;color:#fff}
-.play textarea{
-  width:100%;min-height:120px;border:0;background:#0f172a;color:#e2e8f0;padding:12px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.5;
-  resize:vertical;display:block;outline:none;tab-size:2;
-}
+.play textarea{width:100%;min-height:120px;border:0;background:#0f172a;color:#e2e8f0;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.5;resize:vertical;display:block;outline:none;tab-size:2}
 .play iframe{width:100%;min-height:170px;border:0;background:#fff;display:block}
 .play .foot{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fafbff}
-.play .foot .btn{margin:0}
+.play .foot .btn{margin:0;flex:1}
 .task{background:#eef2ff;border-radius:12px;padding:12px;margin:10px 0;font-size:14px}
 .task .t{font-weight:800;color:#3730a3;margin-bottom:4px}
 .msg{border-radius:12px;padding:11px 13px;margin:10px 0;font-size:14px}
@@ -110,28 +95,37 @@ ul.plain li{margin:6px 0}
 .msg.bad{background:#fee2e2;color:#991b1b}
 .msg ul{margin:6px 0 0;padding-left:18px}
 .qwrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
-.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
-  border-radius:12px;padding:12px;margin:8px 0;font:inherit;font-size:14px;cursor:pointer}
-.opt.sel{border-color:#4338ca;background:#eef2ff}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font:inherit;font-size:14px;cursor:pointer}
 .opt.right{border-color:#059669;background:#d1fae5}
 .opt.wrong{border-color:#dc2626;background:#fee2e2}
 .score{font-size:44px;font-weight:900;text-align:center;margin:8px 0;color:#4338ca}
 .center{text-align:center}
 .small{font-size:12px;color:var(--muted)}
-footer{max-width:720px;margin:26px auto 0;padding:0 14px;color:var(--muted);font-size:12px}
+.cert{background:linear-gradient(140deg,#fffdf7,#fff);border:2px solid #f0c46b;border-radius:18px;padding:18px;text-align:center;margin:12px 0}
+.cert .big{font-size:20px;font-weight:900;letter-spacing:.5px;color:#8a5a00}
+.cert .name{font-size:24px;font-weight:900;margin:8px 0;color:#1f2440}
+.cert .code{display:inline-block;margin-top:8px;background:#0f172a;color:#fff;letter-spacing:1px}
+.cert.locked{background:#f7f8fc;border:2px dashed #cfd4e6}
+input.namefield{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px}
+footer{max-width:1100px;margin:0 auto;padding:20px 14px 40px;color:var(--muted);font-size:12px}
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="row">
+    <button class="iconbtn" id="menu" aria-label="Modules">☰</button>
     <button class="iconbtn" id="back" aria-label="Back">←</button>
-    <div class="brand"><span class="dot"></span><span id="crt">Course</span></div>
+    <div class="brand"><span class="dot"></span><span id="crt">Développement Digital</span></div>
     <div class="pct" id="pct">0%</div>
   </div>
 </header>
 <div class="bar"><div id="barfill"></div></div>
-<main><div class="wrap" id="app"></div></main>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="side"></aside>
+  <div class="content"><main id="app"></main></div>
+</div>
 <footer>
   <div>Built for Nabil Rkiki · Programme modelled on the OFPPT <b>Développement Digital</b> (Technicien Spécialisé) syllabus.</div>
   <div class="ar">مبني لنبيل الرقيقي · البرنامج مبني على مسلك «التطوير الرقمي» في التكوين المهني.</div>
@@ -224,8 +218,8 @@ const COURSE = {
           id:"l2", title:"Front-end, back-end, full-stack", titleAr:"الواجهة، الخادم، والفول ستاك", min:7,
           blocks:[
             {t:"p", en:"Front-end is everything the visitor sees and touches: the layout, the colours, the button that reacts.", ar:"الواجهة (front-end) هي كل ما يراه الزائر ويلمسه: التصميم، الألوان، الزرّ الذي يتفاعل."},
-            {t:"p", en:"Back-end is the part hidden on a server: accounts, prices, orders, the database, the rules.", ar:"الخادم (back-end) هو الجزء المخفي على خادم: الحسابات، الأثمنة، الطلبات، قاعدة البيانات، القواعد."},
-            {t:"p", en:"Full-stack means you can do both. That is the option you choose in year two, and it pays more.", ar:"الفول ستاك يعني أنك تقدر على الاثنين. هذا هو المسلك الذي تختاره في السنة الثانية، وأجره أعلى."},
+            {t:"p", en:"Back-end is the part hidden on a server (the computer that keeps the site and answers every visitor): accounts, prices, orders, and the database (the digital filing cabinet where all that is stored).", ar:"الخادم (back-end) هو الجزء المخفي على خادم (الحاسوب الذي يحفظ الموقع ويجيب كل زائر): الحسابات، الأثمنة، الطلبات، وقاعدة البيانات (خزانة الملفّات الرقمية التي تُحفظ فيها)."},
+            {t:"p", en:"Full-stack means you can do both. The stack is simply the set of tools you use together, and this is the option you choose in year two.", ar:"الفول ستاك يعني أنك تقدر على الاثنين. الستاك ببساطة هي مجموعة الأدوات التي تستعملها معًا، وهذا هو المسلك الذي تختاره في السنة الثانية."},
             {t:"ul", items:[
               {en:"Front-end languages: HTML, CSS, JavaScript, then React.", ar:"لغات الواجهة: HTML ثم CSS ثم JavaScript ثم React."},
               {en:"Back-end languages: PHP and Laravel, or Node.js, plus SQL.", ar:"لغات الخادم: PHP و Laravel، أو Node.js، مع SQL."},
@@ -402,40 +396,137 @@ const COURSE = {
     }
   }
 };
-/* ======================= ENGINE ======================= */
+/* ======================= ENGINE v2 (sidebar, certificates, PDF) ======================= */
 (function(){
 "use strict";
-var KEY = "ista-dd-v1";
+var KEY = "ista-dd-v2";
 var S = load();
 var quizRun = null;
 var lastErr = {};
+var activeBox = null;
 
-function load(){ try{ var r = localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){} return {code:{},done:{},quiz:{},last:null}; }
+function load(){
+  try{ var r = localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){}
+  var old = null;
+  try{ old = JSON.parse(localStorage.getItem("ista-dd-v1")||"null"); }catch(e){}
+  var base = {code:{},done:{},quiz:{},certs:{},last:null,name:"Nabil Rkiki"};
+  if(old && old.done){ base.done = old.done; base.code = old.code || {}; base.quiz = old.quiz || {}; base.last = old.last || null; }
+  return base;
+}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function ar(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
 function $(sel,root){ return (root||document).querySelector(sel); }
 function $$(sel,root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
 
-/* ---------- data helpers ---------- */
-function allModules(){
-  var out = [];
-  COURSE.years.forEach(function(y){ y.modules.forEach(function(m){ out.push(m); }); });
-  return out;
-}
-function modMeta(id){ var ms = allModules(); for(var i=0;i<ms.length;i++){ if(ms[i].id===id) return ms[i]; } return null; }
+function allModules(){ var out=[]; COURSE.years.forEach(function(y){ y.modules.forEach(function(m){ out.push(m); }); }); return out; }
+function modMeta(id){ var ms=allModules(); for(var i=0;i<ms.length;i++){ if(ms[i].id===id) return ms[i]; } return null; }
 function modData(id){ return COURSE.modules[id] || null; }
-function lessonById(mid,lid){ var m = modData(mid); if(!m) return null; for(var i=0;i<m.lessons.length;i++){ if(m.lessons[i].id===lid) return m.lessons[i]; } return null; }
+function lessonById(mid,lid){ var m=modData(mid); if(!m) return null; for(var i=0;i<m.lessons.length;i++){ if(m.lessons[i].id===lid) return m.lessons[i]; } return null; }
 function totalLessons(){ var t=0; Object.keys(COURSE.modules).forEach(function(k){ t += COURSE.modules[k].lessons.length; }); return t; }
-function doneCount(){ return Object.keys(S.done).filter(function(k){ return S.done[k]; }).length; }
-function pct(){ var t = totalLessons(); return t ? Math.round(doneCount()*100/t) : 0; }
+function doneCount(){ return Object.keys(S.done).filter(function(k){ return S.done[k] && k.indexOf("ex:")!==0; }).length; }
+function pct(){ var t=totalLessons(); return t ? Math.round(doneCount()*100/t) : 0; }
+function quizPassed(mid){ var q=S.quiz[mid]; return !!(q && q.best>=6); }
+function modDone(mid){
+  var m=modData(mid); if(!m) return false;
+  var all = m.lessons.every(function(l){ return S.done[mid+"/"+l.id]; });
+  return all && quizPassed(mid);
+}
+
+/* ---------- certificate ---------- */
+function certCode(name,mid,dateStr){
+  var s = (String(name)+"|"+mid+"|"+dateStr).toLowerCase().replace(/\s+/g," ").trim();
+  var h1 = 0x811c9dc5, h2 = 0x01000193;
+  for(var i=0;i<s.length;i++){
+    var c = s.charCodeAt(i);
+    h1 = (h1 ^ c) >>> 0; h1 = Math.imul(h1, 16777619) >>> 0;
+    h2 = (h2 + c * (i+7)) >>> 0; h2 = Math.imul(h2, 2654435761) >>> 0;
+  }
+  var raw = (h1.toString(36)+h2.toString(36)).toUpperCase();
+  while(raw.length<12) raw += "X";
+  raw = raw.slice(0,12);
+  return raw.slice(0,4)+"-"+raw.slice(4,8)+"-"+raw.slice(8,12);
+}
+function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function prettyDate(iso){
+  var p = String(iso).split("-"); if(p.length!==3) return iso;
+  var m = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  return parseInt(p[2],10)+" "+m[parseInt(p[1],10)-1]+" "+p[0];
+}
+function ensureCert(mid){
+  if(!quizPassed(mid)) return null;
+  if(!S.certs[mid]){
+    var date = todayISO();
+    S.certs[mid] = {date:date, name:S.name||"Nabil Rkiki", score:S.quiz[mid].best};
+    S.certs[mid].code = certCode(S.certs[mid].name, mid, date);
+    save();
+  }
+  return S.certs[mid];
+}
+
+var WID = {32:278,33:278,34:355,35:556,36:556,37:889,38:667,39:191,40:333,41:333,42:389,43:584,44:278,45:333,46:278,47:278,58:278,59:278,60:584,61:584,62:584,63:556,64:1015,91:278,92:278,93:278,94:469,95:556,96:333,123:334,124:260,125:334,126:584};
+var WIDL = {65:667,66:667,67:722,68:722,69:667,70:611,71:778,72:722,73:278,74:500,75:667,76:556,77:833,78:722,79:778,80:667,81:778,82:722,83:667,84:611,85:722,86:667,87:944,88:667,89:667,90:611};
+var WIDS = {97:556,98:556,99:500,100:556,101:556,102:278,103:556,104:556,105:222,106:222,107:500,108:222,109:833,110:556,111:556,112:556,113:556,114:333,115:500,116:278,117:556,118:500,119:722,120:500,121:500,122:500};
+function chw(c){ if(c>=48&&c<=57) return 556; if(WID[c]) return WID[c]; if(WIDL[c]) return WIDL[c]; if(WIDS[c]) return WIDS[c]; return 556; }
+function tw(str,size,bold){ var w=0; for(var i=0;i<str.length;i++){ w += chw(str.charCodeAt(i)); } return w/1000*size*(bold?1.03:1); }
+function latin1(s){ var o=""; for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i); o += String.fromCharCode(c<=255?c:63); } return o; }
+function pdfTxt(s){ return "("+latin1(s).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)")+")"; }
+
+function makePDF(ops){
+  var objs = [];
+  objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objs[2] = "<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
+  objs[3] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>";
+  objs[4] = "<< /Length "+ops.length+" >>\nstream\n"+ops+"\nendstream";
+  objs[5] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objs[6] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  var out = "%PDF-1.4\n";
+  var offs = [];
+  for(var i=1;i<=6;i++){ offs[i]=out.length; out += i+" 0 obj\n"+objs[i]+"\nendobj\n"; }
+  var xref = out.length;
+  out += "xref\n0 7\n0000000000 65535 f \n";
+  for(var j=1;j<=6;j++){ out += ("0000000000"+offs[j]).slice(-10)+" 00000 n \n"; }
+  out += "trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  var bytes = new Uint8Array(out.length);
+  for(var k=0;k<out.length;k++) bytes[k]=out.charCodeAt(k)&0xff;
+  return new Blob([bytes],{type:"application/pdf"});
+}
+
+function certPDF(mid){
+  var meta = modMeta(mid), c = S.certs[mid];
+  var L = [];
+  function line(txt,size,bold,y,color){
+    var f = bold ? "/F2" : "/F1";
+    var x = (842 - tw(txt,size,bold))/2;
+    L.push("BT "+f+" "+size+" Tf "+color+" 1 0 0 1 "+x.toFixed(1)+" "+y+" Tm "+pdfTxt(txt)+" Tj ET");
+  }
+  L.push("q 0.26 0.22 0.79 RG 3 w 30 30 782 535 re S Q");
+  L.push("q 0.85 0.72 0.35 RG 1 w 42 42 758 511 re S Q");
+  line("ISTA  ·  DÉVELOPPEMENT DIGITAL", 11, false, 500, "0.42 0.46 0.55");
+  line("CERTIFICATE OF COMPLETION", 27, true, 458, "0.26 0.22 0.79");
+  line("This certifies that", 13, false, 420, "0.36 0.40 0.48");
+  line(c.name, 32, true, 378, "0.12 0.14 0.24");
+  var lv = levelOf(mid); line("has completed Year "+lv.year+", Module "+lv.n+"  ·  "+mid, 15, true, 334, "0.26 0.22 0.79");
+  line(meta.fr, 14, false, 310, "0.24 0.28 0.38");
+  line("of the OFPPT programme Développement Digital (Technicien Spécialisé)", 10.5, false, 284, "0.42 0.46 0.55");
+  line("Module quiz passed with "+c.score+"/10", 11, false, 262, "0.30 0.34 0.42");
+  var left = "Date: "+prettyDate(c.date);
+  var right = "Verification code: "+c.code;
+  L.push("BT /F1 11 Tf 0.30 0.34 0.42 1 0 0 1 70 205 Tm "+pdfTxt(left)+" Tj ET");
+  var xr = 772 - tw(right,11,false);
+  L.push("BT /F2 11 Tf 0.30 0.34 0.42 1 0 0 1 "+xr.toFixed(1)+" 205 Tm "+pdfTxt(right)+" Tj ET");
+  line("The code is generated from the name, the module and the date: the same completion always gives the same code.", 8.5, false, 128, "0.55 0.58 0.66");
+  line("Recompute it to verify: hash of  name | module | date.", 8.5, false, 113, "0.55 0.58 0.66");
+  var ops = L.join("\n");
+  return makePDF(ops);
+}
+function levelOf(mid){ for(var yi=0; yi<COURSE.years.length; yi++){ var ms=COURSE.years[yi].modules; for(var i=0;i<ms.length;i++){ if(ms[i].id===mid) return {year:yi+1, n:i+1}; } } return {year:1,n:1}; }
 
 /* ---------- playground ---------- */
 function docFor(html,css,js){
   return "<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><style>"+(css||"")+"</style></head><body>"+(html||"")+
   "<script>window.onerror=function(m){try{window.parent.postMessage({__istaErr:String(m)},'*');}catch(e){}};try{"+(js||"")+"}catch(e){window.onerror(String(e&&e.message||e));}<\/script></body></html>";
 }
-var activeBox = null;
 window.addEventListener("message", function(ev){
   if(ev.data && ev.data.__istaErr){
     lastErr.current = ev.data.__istaErr;
@@ -445,16 +536,14 @@ window.addEventListener("message", function(ev){
     }
   }
 });
-
 function initPlay(box){
   var key = box.getAttribute("data-key");
   var tpl = box.__tpl;
   var saved = S.code[key] || null;
   $$(".ed",box).forEach(function(ta){
     var lang = ta.getAttribute("data-lang");
-    ta.value = (saved && saved[lang] != null) ? saved[lang] : (tpl.start[lang]||"");
+    ta.value = (saved && saved[lang]!=null) ? saved[lang] : (tpl.start[lang]||"");
     ta.addEventListener("input", function(){
-      ta.style.height="auto"; ta.style.height=(ta.scrollHeight+4)+"px";
       clearTimeout(box.__t);
       box.__t = setTimeout(function(){ runPlay(box); }, 500);
     });
@@ -471,278 +560,306 @@ function initPlay(box){
   $(".chk",box).addEventListener("click", function(){ checkPlay(box); });
   runPlay(box);
 }
-
-function readCode(box){
-  var o = {html:"",css:"",js:""};
-  $$(".ed",box).forEach(function(ta){ o[ta.getAttribute("data-lang")] = ta.value; });
-  return o;
-}
+function readCode(box){ var o={html:"",css:"",js:""}; $$(".ed",box).forEach(function(ta){ o[ta.getAttribute("data-lang")]=ta.value; }); return o; }
 function runPlay(box){
   var key = box.getAttribute("data-key");
   var c = readCode(box);
-  S.code[key] = c; save();
-  lastErr.current = null;
-  activeBox = box;
-  var f = $(".prev",box);
-  f.srcdoc = docFor(c.html,c.css,c.js);
-  $(".res",box).innerHTML = "";
+  S.code[key]=c; save();
+  lastErr.current=null; activeBox=box;
+  $(".prev",box).srcdoc = docFor(c.html,c.css,c.js);
+  $(".res",box).innerHTML="";
 }
-
 function checkPlay(box){
-  var key = box.getAttribute("data-key");
-  var tpl = box.__tpl;
-  var c = readCode(box);
-  S.code[key] = c; save();
-  activeBox = null;
+  var key = box.getAttribute("data-key"), tpl = box.__tpl, c = readCode(box);
+  S.code[key]=c; save();
+  activeBox=null;
   var res = $(".res",box);
-  res.innerHTML = '<div class="msg">Checking…</div>';
-
-  var holder = document.createElement("div");
-  holder.style.cssText = "position:absolute;left:-9999px;top:0;width:390px;height:600px;overflow:hidden";
-  var f = document.createElement("iframe");
+  res.innerHTML='<div class="msg">Checking…</div>';
+  var holder=document.createElement("div");
+  holder.style.cssText="position:absolute;left:-9999px;top:0;width:390px;height:600px;overflow:hidden";
+  var f=document.createElement("iframe");
   f.setAttribute("sandbox","allow-scripts allow-same-origin allow-modals");
   holder.appendChild(f); document.body.appendChild(holder);
-
-  var finished = false;
-  f.onload = function(){
-    if(finished) return; finished = true;
-    var d, w;
-    try { d = f.contentDocument; w = f.contentWindow; } catch(e){ }
+  var finished=false;
+  f.onload=function(){
+    if(finished) return; finished=true;
+    var d,w;
+    try{ d=f.contentDocument; w=f.contentWindow; }catch(e){}
     setTimeout(function(){
-      var err = lastErr.current; lastErr.current = null;
-      if(!d){ res.innerHTML = '<div class="msg bad">The preview could not be read. Reload the page and try again.</div>'; document.body.removeChild(holder); return; }
-      var fails = [];
-      (tpl.checks||[]).forEach(function(ch){
-        var ok = false;
-        try { ok = !!ch.ok(d,w); } catch(e){ ok = false; }
-        if(!ok) fails.push(ch);
-      });
-      var html = "";
-      if(err){
-        html += '<div class="msg bad"><b>Your JavaScript throws an error:</b><br>'+esc(err)+ar("الشيفرة فيها خطأ يمنعها من العمل: "+err)+'</div>';
-      }
+      var err=lastErr.current; lastErr.current=null;
+      if(!d){ res.innerHTML='<div class="msg bad">The preview could not be read. Reload the page and try again.</div>'; document.body.removeChild(holder); return; }
+      var fails=[];
+      (tpl.checks||[]).forEach(function(ch){ var ok=false; try{ ok=!!ch.ok(d,w); }catch(e){ ok=false; } if(!ok) fails.push(ch); });
+      var html="";
+      if(err) html += '<div class="msg bad"><b>Your JavaScript throws an error:</b><br>'+esc(err)+ar("الشيفرة فيها خطأ يمنعها من العمل: "+err)+'</div>';
       if(!fails.length && !err){
         html += '<div class="msg good"><b>Passed.</b> Everything the exercise asked for is in your code.'+ar("ناجح. كل ما طلبه التمرين موجود في شيفرتك.")+'</div>';
-        S.done["ex:"+key] = true; save();
+        S.done["ex:"+key]=true; save();
       } else {
         html += '<div class="msg bad"><b>Not yet — '+fails.length+' thing'+(fails.length>1?'s':'')+' to fix:</b><ul>'+
           fails.map(function(x){ return "<li>"+esc(x.en)+ar(x.ar)+"</li>"; }).join("")+'</ul></div>';
       }
-      res.innerHTML = html;
+      res.innerHTML=html;
       document.body.removeChild(holder);
       updateBar();
-    }, 120);
+    },150);
   };
   f.srcdoc = docFor(c.html,c.css,c.js);
 }
 
-/* ---------- views ---------- */
-function header(title){
-  $("#crt").textContent = title;
-  var p = pct();
-  $("#pct").textContent = p + "%";
-  $("#barfill").style.width = p + "%";
-}
-function updateBar(){ var p = pct(); $("#pct").textContent = p+"%"; $("#barfill").style.width = p+"%"; }
-
-function viewHome(){
-  header("Développement Digital · ISTA");
-  var h = "";
-  h += '<div class="hero">';
-  h += '<span class="tag">OFPPT · Technicien Spécialisé</span>';
-  h += '<h1>Développement Digital</h1>';
-  h += ar("التطوير الرقمي — مسلك الويب فول ستاك");
-  h += '<p>The real Moroccan ISTA programme, in short lessons you can do on a phone, with a code playground that runs inside the page.</p>';
-  h += ar("برنامج التكوين المهني المغربي الحقيقي، في دروس قصيرة على هاتفك، مع محرّر شيفرة يعمل داخل الصفحة.");
-  var last = S.last;
-  var label = "Start with Module 1 · M101";
-  if(last && lessonById(last.m,last.l)){ label = "Continue · "+last.m+" · "+lessonById(last.m,last.l).title; }
-  h += '<button class="btn" data-go="'+(last && lessonById(last.m,last.l) ? "#/l/"+last.m+"/"+last.l : "#/l/M101/l1")+'">▶ '+esc(label)+'</button>';
-  h += '<div class="small">'+doneCount()+' of '+totalLessons()+' lessons done · progress saved on this phone</div>';
-  h += '</div>';
-
-  COURSE.years.forEach(function(y, yi){
-    h += '<h2>'+esc(y.label)+'</h2>'+ar(y.labelAr);
+/* ---------- shell ---------- */
+function header(title){ $("#crt").textContent=title; updateBar(); }
+function updateBar(){ var p=pct(); $("#pct").textContent=p+"%"; $("#barfill").style.width=p+"%"; }
+function side(activeId){
+  var h = '<div class="sidehead">Développement Digital<div class="sub">OFPPT · Technicien Spécialisé · 2 years</div></div>';
+  COURSE.years.forEach(function(y){
+    h += '<div class="sidegroup">'+esc(y.label.split("·")[0].trim())+'</div>';
     y.modules.forEach(function(m){
       var ready = m.state==="ready";
+      var cls = "sidemod"+(ready?" ready":"")+(modDone(m.id)?" done":"")+(m.id===activeId?" on":"");
+      h += '<button class="'+cls+'" data-go="#/m/'+m.id+'"><span class="tick">'+(modDone(m.id)?"✓":"")+'</span>'+
+           '<span class="lbl">'+esc(m.id)+'<small>'+esc(m.en)+'</small></span>'+
+           (ready?'':'<span class="st">soon</span>')+'</button>';
+    });
+  });
+  var earned = Object.keys(S.certs||{});
+  h += '<div class="sidegroup">My certificates</div>';
+  if(!earned.length) h += '<div class="small" style="padding:0 8px">Pass a module quiz (6/10) to earn one.</div>';
+  earned.forEach(function(mid){
+    h += '<button class="sidemod" data-go="#/cert/'+mid+'"><span class="tick" style="background:#f59e0b;border-color:#f59e0b;color:#fff">★</span><span class="lbl">'+esc(mid)+'<small>certificate ready</small></span></button>';
+  });
+  $("#side").innerHTML = h;
+}
+function openDrawer(open){ $("#side").classList.toggle("open",open); $("#scrim").classList.toggle("on",open); }
+
+/* ---------- views ---------- */
+function viewHome(){
+  header("Développement Digital");
+  side(null);
+  var h = '<div class="hero">';
+  h += '<span class="tag">OFPPT · Technicien Spécialisé</span>';
+  h += '<h1>Développement Digital</h1>'+ar("التطوير الرقمي — مسلك الويب فول ستاك");
+  h += '<p>The real Moroccan ISTA programme, in short lessons you can do on a phone, with a code playground that runs inside the page.</p>';
+  h += ar("برنامج التكوين المهني المغربي الحقيقي، في دروس قصيرة على هاتفك، مع محرّر شيفرة يعمل داخل الصفحة.");
+  var last=S.last;
+  var label="Start with Module 1 · M101", go="#/l/M101/l1";
+  if(last && lessonById(last.m,last.l)){ label="Continue · "+last.m+" · "+lessonById(last.m,last.l).title; go="#/l/"+last.m+"/"+last.l; }
+  h += '<button class="btn" data-go="'+go+'">▶ '+esc(label)+'</button>';
+  h += '<div class="small">'+doneCount()+' of '+totalLessons()+' lessons done · '+Object.keys(S.certs||{}).length+' certificate(s) · progress saved on this phone</div>';
+  h += '</div>';
+  COURSE.years.forEach(function(y,yi){
+    h += '<h2>'+esc(y.label)+'</h2>'+ar(y.labelAr);
+    y.modules.forEach(function(m){
+      var ready=m.state==="ready";
       var lessons = ready ? modData(m.id).lessons.length : 0;
       var done = ready ? modData(m.id).lessons.filter(function(l){ return S.done[m.id+"/"+l.id]; }).length : 0;
-      h += '<button class="card" data-go="'+(ready?'#/m/'+m.id:'#/m/'+m.id)+'">';
-      h += '<div class="top"><span class="code">'+m.id+'</span><h3>'+esc(m.fr)+'</h3></div>';
+      h += '<button class="card" data-go="#/m/'+m.id+'">';
+      h += '<div class="top"><span class="code">'+m.id+'</span><h3>'+esc(m.fr)+'</h3>'+(modDone(m.id)?'<span class="tag ok">✓ done</span>':'')+'</div>';
       h += '<div class="en">'+esc(m.en)+'</div>';
       h += '<div class="meta">'+esc(m.hours)+(ready?' · '+lessons+' lessons · '+done+' done':' · not built yet')+'</div>';
-      if(ready) h += '<div class="meta"><span class="tag ok">Ready</span></div>';
+      if(ready) h += '<div class="meta"><span class="tag ok">Ready</span>'+(quizPassed(m.id)?' <span class="tag ok">quiz '+S.quiz[m.id].best+'/10</span>':'')+'</div>';
       else h += '<div class="meta"><span class="tag soon">Coming</span></div>';
       h += '</button>';
     });
-    if(yi===0){ h += '<div class="card"><div class="meta"><b>Also in year 1:</b> '+esc(COURSE.transversal.y1)+'</div>'+ar(COURSE.transversal.y1Ar)+'</div>'; }
-    else { h += '<div class="card"><div class="meta"><b>Also in year 2:</b> '+esc(COURSE.transversal.y2)+'</div>'+ar(COURSE.transversal.y2Ar)+'</div>'; }
+    h += '<div class="card"><div class="meta"><b>Also in '+(yi===0?'year 1':'year 2')+':</b> '+esc(yi===0?COURSE.transversal.y1:COURSE.transversal.y2)+'</div>'+ar(yi===0?COURSE.transversal.y1Ar:COURSE.transversal.y2Ar)+'</div>';
   });
-
-  h += '<div class="card"><div class="meta"><b>Where this comes from:</b> the OFPPT filière <i>Développement Digital</i> (Technicien Spécialisé), tronc commun M101–M108 then the option Web Full Stack M201–M208. Hours are the published module hours; they differ by a few hours between the ISTA and CMC versions.</div>';
-  h += ar("المصدر: مسلك «التطوير الرقمي» في التكوين المهني، جذع مشترك M101–M108 ثم مسلك الويب فول ستاك M201–M208. الساعات هي الساعات المنشورة، وتختلف قليلًا بين نسخة ISTA ونسخة مدن المهن والكفاءات.")+'</div>';
-  $("#app").innerHTML = h;
+  h += '<div class="card"><div class="meta"><b>Where this comes from:</b> the OFPPT filière <i>Développement Digital</i> (Technicien Spécialisé): tronc commun M101–M108, then the option Web Full Stack M201–M208. Hours are the published module hours; they differ by a few hours between the ISTA and CMC versions.</div>';
+  h += ar("المصدر: مسلك «التطوير الرقمي» في التكوين المهني: جذع مشترك M101–M108 ثم مسلك الويب فول ستاك M201–M208. الساعات هي الساعات المنشورة، وتختلف قليلًا بين نسخة ISTA ونسخة مدن المهن والكفاءات.")+'</div>';
+  $("#app").innerHTML=h;
 }
 
 function viewModule(mid){
-  var meta = modMeta(mid);
-  if(!meta){ location.hash = "#/"; return; }
-  var m = modData(mid);
-  header(mid+" · "+meta.en);
-  var h = '<h1>'+esc(meta.fr)+'</h1>'+ar(meta.en);
-  h += '<div class="meta small">'+esc(mid)+' · '+esc(meta.hours)+'</div>';
+  var meta=modMeta(mid); if(!meta){ location.hash="#/"; return; }
+  var m=modData(mid);
+  header(mid+" · "+meta.en); side(mid);
+  var lv0=levelOf(mid); var h='<div class="small">Year '+lv0.year+' · Module '+lv0.n+' · '+esc(mid)+' · '+esc(meta.hours)+'</div>';
+  h+='<h1>'+esc(meta.fr)+'</h1>'+ar(meta.en);
   if(!m){
-    h += '<div class="card"><b>This module is in the official programme, but not built yet.</b>'+ar("هذه الوحدة في البرنامج الرسمي، لكنها غير جاهزة بعد.")+'</div>';
-    h += '<h2>What it covers</h2><div class="card"><ul>' + meta.covers.map(function(c){ return "<li>"+esc(c.en)+ar(c.ar)+"</li>"; }).join("") + '</ul></div>';
-    h += '<button class="btn ghost" data-go="#/l/M101/l1">Open Module 1 (M101) instead</button>';
-    $("#app").innerHTML = h; return;
+    h+='<div class="card"><b>This module is in the official programme, but not built yet.</b>'+ar("هذه الوحدة في البرنامج الرسمي، لكنها غير جاهزة بعد.")+'</div>';
+    h+='<h2>What it covers</h2><div class="card"><ul class="plain">'+meta.covers.map(function(c){ return "<li>"+esc(c.en)+ar(c.ar)+"</li>"; }).join("")+'</ul></div>';
+    h+='<button class="btn ghost" data-go="#/l/M101/l1">Open Level 1 (M101) instead</button>';
+    $("#app").innerHTML=h; return;
   }
-  h += '<h2>Lessons</h2>';
+  h+='<h2>Lessons</h2>';
   m.lessons.forEach(function(l,i){
-    var done = !!S.done[mid+"/"+l.id];
-    h += '<button class="lessonrow'+(done?' done':'')+'" data-go="#/l/'+mid+'/'+l.id+'">';
-    h += '<span class="num">'+(done?'✓':(i+1))+'</span>';
-    h += '<span class="t">'+esc(l.title)+'<div class="ar">'+esc(l.titleAr)+'</div></span>';
-    h += '<span class="m">'+l.min+' min</span>';
-    h += '</button>';
+    var done=!!S.done[mid+"/"+l.id];
+    h+='<button class="lessonrow'+(done?' done':'')+'" data-go="#/l/'+mid+'/'+l.id+'"><span class="num">'+(done?'✓':(i+1))+'</span><span class="t">'+esc(l.title)+'<div class="ar">'+esc(l.titleAr)+'</div></span><span class="m">'+l.min+' min</span></button>';
   });
-  var q = S.quiz[mid];
-  h += '<h2>Quiz</h2>';
-  h += '<button class="card" data-go="#/q/'+mid+'"><div class="top"><h3>Test yourself · 10 questions</h3></div><div class="en">Scored out of 10, like the EFM.</div>'+ar("اختبر نفسك · 10 أسئلة، النقطة من 10 مثل امتحان نهاية الوحدة.")+(q?'<div class="meta">Best score: '+q.best+'/10</div>':'')+'</button>';
-  $("#app").innerHTML = h;
+  h+='<h2>Quiz</h2>';
+  var q=S.quiz[mid];
+  h+='<button class="card" data-go="#/q/'+mid+'"><div class="top"><h3>End-of-module quiz · 10 questions</h3></div><div class="en">Scored out of 10, the way the module itself is marked.</div>'+ar("اختبار نهاية الوحدة · 10 أسئلة، النقطة من 10.")+(q?'<div class="meta">Best score: '+q.best+'/10</div>':'')+'</button>';
+  h+='<h2>Certificate</h2>';
+  var c=S.certs[mid];
+  if(c){
+    h+='<div class="cert"><div class="big">CERTIFICATE OF COMPLETION</div><div class="name">'+esc(c.name)+'</div><div class="small">'+esc(meta.fr)+'</div><div class="small">'+prettyDate(c.date)+'</div><div class="code">'+esc(c.code)+'</div></div>';
+    h+='<button class="btn gold" data-go="#/cert/'+mid+'">Open my certificate</button>';
+  } else {
+    h+='<div class="cert locked"><div class="big" style="color:#8a90a6">Certificate locked</div><div class="small">Pass the quiz with 6/10 to unlock your certificate for this level.</div>'+ar("الشهادة مغلقة. انجح في الاختبار بـ 6/10 لفتح شهادة هذا المستوى.")+'</div>';
+  }
+  $("#app").innerHTML=h;
 }
 
 function viewLesson(mid,lid){
-  var meta = modMeta(mid), l = lessonById(mid,lid);
-  if(!l){ location.hash = "#/m/"+mid; return; }
-  header(mid+" · Lesson");
-  S.last = {m:mid,l:lid}; save();
-  var h = '<div class="small">'+esc(mid)+' · '+esc(meta.en)+' · '+l.min+' min</div>';
-  h += '<h1>'+esc(l.title)+'</h1>'+ar(l.titleAr);
+  var meta=modMeta(mid), l=lessonById(mid,lid);
+  if(!l){ location.hash="#/m/"+mid; return; }
+  header(mid+" · Lesson "+l.id.replace("l","")); side(mid);
+  S.last={m:mid,l:lid}; save();
+  var play=null;
+  l.blocks.forEach(function(b){ if(b.t==="play" && !play) play=b; });
+  var h='<div class="small">'+esc(mid)+' · '+esc(meta.en)+' · '+l.min+' min</div>';
+  h+='<h1>'+esc(l.title)+'</h1>'+ar(l.titleAr);
+  var left="", right="";
   l.blocks.forEach(function(b){
-    if(b.t==="p"){ h += '<p>'+esc(b.en)+'</p>'+ar(b.ar); }
-    else if(b.t==="ul"){ h += '<ul class="plain">'+b.items.map(function(i){ return "<li>"+esc(i.en)+ar(i.ar)+"</li>"; }).join("")+'</ul>'; }
-    else if(b.t==="note"){ h += '<blockquote>'+esc(b.en)+ar(b.ar)+'</blockquote>'; }
-    else if(b.t==="play"){
-      h += '<div class="task"><div class="t">Your turn</div>'+esc(b.task.en)+ar(b.task.ar)+'</div>';
-      h += '<div class="play" data-key="'+b.key+'" id="play-'+b.key+'">';
-      h += '<div class="head"><button class="tab on" data-lang="html">HTML</button><button class="tab" data-lang="css">CSS</button><button class="tab" data-lang="js">JS</button></div>';
-      h += '<textarea class="ed" data-lang="html" spellcheck="false"></textarea>';
-      h += '<textarea class="ed" data-lang="css" spellcheck="false" style="display:none"></textarea>';
-      h += '<textarea class="ed" data-lang="js" spellcheck="false" style="display:none"></textarea>';
-      h += '<iframe class="prev" sandbox="allow-scripts allow-same-origin allow-modals"></iframe>';
-      h += '<div class="foot"><button class="btn small run">▶ Run</button><button class="btn small green chk">Check my work</button></div>';
-      h += '<div class="res"></div></div>';
+    if(b.t==="p") left+='<p>'+esc(b.en)+'</p>'+ar(b.ar);
+    else if(b.t==="ul") left+='<ul class="plain">'+b.items.map(function(i){ return "<li>"+esc(i.en)+ar(i.ar)+"</li>"; }).join("")+'</ul>';
+    else if(b.t==="note") left+='<blockquote>'+esc(b.en)+ar(b.ar)+'</blockquote>';
+    else if(b.t==="play" && b===play){
+      right+='<div class="task"><div class="t">Your turn</div>'+esc(b.task.en)+ar(b.task.ar)+'</div>';
+      right+='<div class="play" data-key="'+b.key+'" id="play-'+b.key+'">';
+      right+='<div class="head"><button class="tab on" data-lang="html">HTML</button><button class="tab" data-lang="css">CSS</button><button class="tab" data-lang="js">JS</button></div>';
+      right+='<textarea class="ed" data-lang="html" spellcheck="false"></textarea>';
+      right+='<textarea class="ed" data-lang="css" spellcheck="false" style="display:none"></textarea>';
+      right+='<textarea class="ed" data-lang="js" spellcheck="false" style="display:none"></textarea>';
+      right+='<iframe class="prev" sandbox="allow-scripts allow-same-origin allow-modals"></iframe>';
+      right+='<div class="foot"><button class="btn small run">▶ Run</button><button class="btn small green chk">Check my work</button></div>';
+      right+='<div class="res"></div></div>';
     }
   });
-  var idx = -1;
-  modData(mid).lessons.forEach(function(x,i){ if(x.id===lid) idx = i; });
-  var next = modData(mid).lessons[idx+1];
-  h += '<hr>';
-  h += '<button class="btn '+(S.done[mid+"/"+lid]?'grey':'')+'" id="markdone">'+(S.done[mid+"/"+lid]?'✓ Lesson done':'Mark this lesson done')+'</button>';
-  h += next ? '<button class="btn ghost" data-go="#/l/'+mid+'/'+next.id+'">Next lesson: '+esc(next.title)+' →</button>'
-            : '<button class="btn ghost" data-go="#/q/'+mid+'">Go to the quiz →</button>';
-  h += '<button class="btn ghost" data-go="#/m/'+mid+'">Back to module</button>';
-  $("#app").innerHTML = h;
-
-  l.blocks.forEach(function(b){
-    if(b.t==="play"){
-      var box = document.getElementById("play-"+b.key);
-      if(box){ box.__tpl = b; initPlay(box); }
-    }
-  });
-  $("#markdone").addEventListener("click", function(){
-    S.done[mid+"/"+lid] = !S.done[mid+"/"+lid]; save(); render();
-  });
+  h += play ? '<div class="cols"><div class="coltext">'+left+'</div><div class="colplay">'+right+'</div></div>' : left;
+  var idx=-1; modData(mid).lessons.forEach(function(x,i){ if(x.id===lid) idx=i; });
+  var next=modData(mid).lessons[idx+1];
+  h+='<hr>';
+  h+='<button class="btn '+(S.done[mid+"/"+lid]?'grey':'')+'" id="markdone">'+(S.done[mid+"/"+lid]?'✓ Lesson done':'Mark this lesson done')+'</button>';
+  h+= next ? '<button class="btn ghost" data-go="#/l/'+mid+'/'+next.id+'">Next lesson: '+esc(next.title)+' →</button>'
+           : '<button class="btn ghost" data-go="#/q/'+mid+'">Go to the quiz →</button>';
+  h+='<button class="btn ghost" data-go="#/m/'+mid+'">Back to module</button>';
+  $("#app").innerHTML=h;
+  if(play){ var box=document.getElementById("play-"+play.key); if(box){ box.__tpl=play; initPlay(box); } }
+  $("#markdone").addEventListener("click", function(){ S.done[mid+"/"+lid]=!S.done[mid+"/"+lid]; save(); render(); });
 }
 
 function viewQuiz(mid){
-  var meta = modMeta(mid), m = modData(mid);
-  if(!m){ location.hash = "#/m/"+mid; return; }
-  header(mid+" · Quiz");
+  var meta=modMeta(mid), m=modData(mid);
+  if(!m){ location.hash="#/m/"+mid; return; }
+  header(mid+" · Quiz"); side(mid);
   if(!quizRun || quizRun.mid!==mid){
-    var q = S.quiz[mid];
-    var h = '<h1>'+esc(mid)+' quiz</h1>'+ar("اختبار الوحدة "+mid);
-    h += '<p>10 questions. One point each, so the score is out of 10, the same way the module is marked.</p>'+ar("10 أسئلة. نقطة لكل سؤال، فالنقطة من 10، كما تُنقّط الوحدة.");
-    if(q) h += '<div class="card"><b>Best score: '+q.best+'/10</b><div class="meta">Last attempt: '+q.last+'/10</div></div>';
-    h += '<button class="btn" id="startquiz">Start the quiz</button>';
-    h += '<button class="btn ghost" data-go="#/m/'+mid+'">Back to module</button>';
-    $("#app").innerHTML = h;
-    $("#startquiz").addEventListener("click", function(){ quizRun = {mid:mid,i:0,answers:[]}; render(); });
+    var q=S.quiz[mid];
+    var h='<h1>'+esc(mid)+' quiz</h1>'+ar("اختبار الوحدة "+mid);
+    h+='<p>10 questions. One point each, so the score is out of 10, the same way the module is marked.</p>'+ar("10 أسئلة. نقطة لكل سؤال، فالنقطة من 10، كما تُنقّط الوحدة.");
+    if(q) h+='<div class="card"><b>Best score: '+q.best+'/10</b><div class="meta">Last attempt: '+q.last+'/10</div></div>';
+    h+='<button class="btn" id="startquiz">Start the quiz</button>';
+    h+='<button class="btn ghost" data-go="#/m/'+mid+'">Back to module</button>';
+    $("#app").innerHTML=h;
+    $("#startquiz").addEventListener("click", function(){ quizRun={mid:mid,i:0,answers:[]}; render(); });
     return;
   }
   if(quizRun.done){ renderQuizResult(mid); return; }
-
-  var qq = m.quiz[quizRun.i];
-  var h2 = '<div class="small">Question '+(quizRun.i+1)+' of '+m.quiz.length+'</div>';
-  h2 += '<div class="qwrap"><h2 style="margin-top:0">'+esc(qq.q)+'</h2>'+ar(qq.qAr);
-  qq.opts.forEach(function(o,i){
-    h2 += '<button class="opt" data-opt="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o.en)+ar(o.ar)+'</button>';
-  });
-  h2 += '</div>';
-  $("#app").innerHTML = h2;
+  var qq=m.quiz[quizRun.i];
+  var h2='<div class="small">Question '+(quizRun.i+1)+' of '+m.quiz.length+'</div>';
+  h2+='<div class="qwrap"><h2 style="margin-top:0">'+esc(qq.q)+'</h2>'+ar(qq.qAr);
+  qq.opts.forEach(function(o,i){ h2+='<button class="opt" data-opt="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o.en)+ar(o.ar)+'</button>'; });
+  h2+='</div>';
+  $("#app").innerHTML=h2;
   $$(".opt").forEach(function(b){
     b.addEventListener("click", function(){
-      quizRun.answers[quizRun.i] = parseInt(b.getAttribute("data-opt"),10);
-      if(quizRun.i < m.quiz.length-1){ quizRun.i++; } else { quizRun.done = true; }
+      quizRun.answers[quizRun.i]=parseInt(b.getAttribute("data-opt"),10);
+      if(quizRun.i<m.quiz.length-1){ quizRun.i++; } else { quizRun.done=true; }
       render();
     });
   });
 }
 
 function renderQuizResult(mid){
-  var m = modData(mid);
-  var score = 0;
+  var m=modData(mid), score=0;
   m.quiz.forEach(function(q,i){ if(quizRun.answers[i]===q.a) score++; });
-  var prev = S.quiz[mid] || {best:0};
-  S.quiz[mid] = {best:Math.max(prev.best||0,score), last:score, at:Date.now()};
+  var prev=S.quiz[mid]||{best:0};
+  S.quiz[mid]={best:Math.max(prev.best||0,score), last:score, at:Date.now()};
   save();
-  var h = '<div class="qwrap"><h2 style="margin-top:0">Your score</h2>';
-  h += '<div class="score">'+score+'/10</div>';
-  h += '<div class="center small">'+(score>=6?'Passed. Well done.':'Under 6. Read the lessons again, then retake it.')+'</div>';
-  h += ar(score>=6?'ناجح. أحسنت.':'أقل من 6. أعد قراءة الدروس ثم أعد الاختبار.');
-  h += '</div>';
-  var wrong = [];
-  m.quiz.forEach(function(q,i){ if(quizRun.answers[i]!==q.a) wrong.push({q:q,you:quizRun.answers[i]}); });
+  var cert = score>=6 ? ensureCert(mid) : null;
+  var h='<div class="qwrap"><h2 style="margin-top:0">Your score</h2><div class="score">'+score+'/10</div>';
+  h+='<div class="center small">'+(score>=6?'Passed. Well done.':'Under 6. Read the lessons again, then retake it.')+'</div>'+ar(score>=6?'ناجح. أحسنت.':'أقل من 6. أعد قراءة الدروس ثم أعد الاختبار.')+'</div>';
+  if(cert) h+='<div class="cert"><div class="big">CERTIFICATE UNLOCKED</div><div class="name">'+esc(cert.name)+'</div><div class="small">'+esc(modMeta(mid).fr)+'</div><div class="code">'+esc(cert.code)+'</div></div><button class="btn gold" data-go="#/cert/'+mid+'">Open my certificate</button>';
+  var wrong=[]; m.quiz.forEach(function(q,i){ if(quizRun.answers[i]!==q.a) wrong.push({q:q,you:quizRun.answers[i]}); });
   if(wrong.length){
-    h += '<h2>What to review</h2>';
+    h+='<h2>What to review</h2>';
     wrong.forEach(function(w){
-      h += '<div class="card"><b>'+esc(w.q.q)+'</b>'+ar(w.q.qAr);
-      h += '<div class="meta">Your answer: '+esc(w.q.opts[w.you]?w.q.opts[w.you].en:'—')+'</div>';
-      h += '<div class="meta" style="color:#065f46">Correct: '+esc(w.q.opts[w.q.a].en)+'</div>';
-      h += ar("الصحيح: "+w.q.opts[w.q.a].ar)+'</div>';
+      h+='<div class="card"><b>'+esc(w.q.q)+'</b>'+ar(w.q.qAr);
+      h+='<div class="meta">Your answer: '+esc(w.q.opts[w.you]?w.q.opts[w.you].en:'—')+'</div>';
+      h+='<div class="meta" style="color:#065f46">Correct: '+esc(w.q.opts[w.q.a].en)+'</div>'+ar("الصحيح: "+w.q.opts[w.q.a].ar)+'</div>';
     });
   }
-  h += '<button class="btn" id="again">Try again</button>';
-  h += '<button class="btn ghost" data-go="#/m/'+mid+'">Back to module</button>';
-  $("#app").innerHTML = h;
-  $("#again").addEventListener("click", function(){ quizRun = {mid:mid,i:0,answers:[]}; render(); });
+  h+='<button class="btn" id="again">Try again</button>';
+  h+='<button class="btn ghost" data-go="#/m/'+mid+'">Back to module</button>';
+  $("#app").innerHTML=h;
+  $("#again").addEventListener("click", function(){ quizRun={mid:mid,i:0,answers:[]}; render(); });
+}
+
+function viewCert(mid){
+  var meta=modMeta(mid); if(!meta){ location.hash="#/"; return; }
+  header("Certificate · "+mid); side(mid);
+  var c=S.certs[mid];
+  if(!c){
+    var h='<h1>Certificate</h1>'+ar("الشهادة");
+    h+='<div class="cert locked"><div class="big" style="color:#8a90a6">Locked</div><div class="small">Pass the '+esc(mid)+' quiz with at least 6/10 to unlock this certificate.</div>'+ar("انجح في اختبار "+mid+" بـ 6/10 على الأقل لفتح هذه الشهادة.")+'</div>';
+    h+='<button class="btn" data-go="#/q/'+mid+'">Go to the quiz</button>';
+    $("#app").innerHTML=h; return;
+  }
+  var h='<h1>Your certificate</h1>'+ar("شهادتك");
+  h+='<div class="cert"><div class="big">CERTIFICATE OF COMPLETION</div>';
+  h+='<div class="small">This certifies that</div>';
+  h+='<div class="name">'+esc(c.name)+'</div>';
+  var lvc=levelOf(mid); h+='<div class="small">has completed Year '+lvc.year+', Module '+lvc.n+' · '+esc(mid)+'</div>';
+  h+='<div style="font-weight:700;margin:4px 0">'+esc(meta.fr)+'</div>';
+  h+='<div class="small">OFPPT programme Développement Digital · quiz '+c.score+'/10</div>';
+  h+='<div class="small">'+prettyDate(c.date)+'</div>';
+  h+='<div class="code">'+esc(c.code)+'</div></div>';
+  h+='<button class="btn gold" id="dl">⬇ Download the PDF</button>';
+  h+='<div class="small" style="margin:6px 0 14px">A real A4 PDF you can print or send. The verification code is generated from the name, the module and the date, so the same completion always gives the same code.</div>';
+  h+=ar("ملفّ PDF بحجم A4 يمكنك طبعه أو إرساله. رمز التحقق يُحسب من الاسم والوحدة والتاريخ، فالشهادة نفسها تعطي دائمًا الرمز نفسه.");
+  h+='<h2>Name on the certificate</h2>';
+  h+='<input class="namefield" id="nm" value="'+esc(c.name)+'">';
+  h+='<button class="btn ghost" id="savename">Save the name and refresh the code</button>';
+  h+='<div class="small">Changing the name changes the code, because the code is computed from the name, the module and the date.</div>';
+  $("#app").innerHTML=h;
+  $("#dl").addEventListener("click", function(){
+    var blob=certPDF(mid), url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download="ISTA-"+mid+"-certificate.pdf";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },4000);
+  });
+  $("#savename").addEventListener("click", function(){
+    var v=$("#nm").value.trim()||"Nabil Rkiki";
+    S.name=v; S.certs[mid].name=v; S.certs[mid].code=certCode(v,mid,S.certs[mid].date); save(); render();
+  });
 }
 
 /* ---------- router ---------- */
 function render(){
-  var h = location.hash.replace(/^#\/?/,"");
-  var p = h.split("/");
+  var h=location.hash.replace(/^#\/?/,"");
+  var p=h.split("/");
   window.scrollTo(0,0);
+  openDrawer(false);
   if(p[0]==="l" && p[1] && p[2]) viewLesson(p[1],p[2]);
   else if(p[0]==="m" && p[1]) viewModule(p[1]);
   else if(p[0]==="q" && p[1]) viewQuiz(p[1]);
-  else { quizRun = null; viewHome(); }
+  else if(p[0]==="cert" && p[1]) viewCert(p[1]);
+  else { quizRun=null; viewHome(); }
   updateBar();
 }
 document.addEventListener("click", function(ev){
-  var t = ev.target.closest("[data-go]");
-  if(t){ ev.preventDefault(); location.hash = t.getAttribute("data-go"); }
+  var t=ev.target.closest("[data-go]");
+  if(t){ ev.preventDefault(); location.hash=t.getAttribute("data-go"); }
 });
+$("#menu").addEventListener("click", function(){ openDrawer(!$("#side").classList.contains("open")); });
+$("#scrim").addEventListener("click", function(){ openDrawer(false); });
 $("#back").addEventListener("click", function(){
-  var h = location.hash.replace(/^#\/?/,"");
-  var p = h.split("/");
-  if(p[0]==="l" || p[0]==="q"){ location.hash = "#/m/"+p[1]; }
-  else { location.hash = "#/"; }
+  var h=location.hash.replace(/^#\/?/,""), p=h.split("/");
+  if(p[0]==="l"||p[0]==="q"||p[0]==="cert"){ location.hash="#/m/"+p[1]; } else { location.hash="#/"; }
 });
 $("#reset").addEventListener("click", function(ev){
   ev.preventDefault();
-  if(confirm("Erase all progress on this phone?")){ localStorage.removeItem(KEY); S = load(); render(); }
+  if(confirm("Erase all progress and certificates on this phone?")){ localStorage.removeItem(KEY); S=load(); render(); }
 });
 window.addEventListener("hashchange", render);
 render();
