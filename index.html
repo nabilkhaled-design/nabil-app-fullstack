@@ -227,7 +227,7 @@ const COURSE = {
             ]},
             {t:"play", key:"M101l2",
               start:{html:"<button id='b'>Click me</button>\n<p id='out'>Nothing yet</p>", css:"body{font-family:sans-serif;padding:12px}", js:"document.getElementById('b').onclick = function(){\n  document.getElementById('out').textContent = 'You clicked me';\n};"},
-              task:{en:"This is your first front-end code. Run it, click the button, then change the message to anything you like.", ar:"هذه أول شيفرة واجهة لك. شغّلها، اضغط الزرّ، ثم غيّر الرسالة كما تريد."},
+              task:{en:"The button already works. Run it, click it, then change only the message inside the JavaScript to anything you like.", ar:"الزرّ يعمل أصلًا. شغّله، اضغط عليه، ثم غيّر الرسالة فقط داخل JavaScript كما تريد."},
               checks:[
                 {en:"There is no <button> on the page.", ar:"لا يوجد <button> في الصفحة.", ok:function(d){return !!d.querySelector("button");}},
                 {en:"Clicking the button does not change the text. Check the id in the HTML and in the JavaScript.", ar:"الضغط على الزرّ لا يغيّر النصّ. تحقّق من الـ id في HTML وفي JavaScript.", ok:function(d,w){var b=d.querySelector("button"),o=d.querySelector("#out");if(!b||!o)return false;var before=o.textContent.trim();b.click();return o.textContent.trim()!==before;}}
@@ -369,9 +369,10 @@ const COURSE = {
             {t:"p", en:"You now know enough to build a real page: a header with your name, a photo, a sentence about you, a link to your email, all in a flex layout that fits a phone.", ar:"تعرف الآن ما يكفي لبناء صفحة حقيقية: ترويسة باسمك، صورة، جملة عنك، رابط لبريدك، كل ذلك في تصميم مرن يناسب الهاتف."},
             {t:"p", en:"Real projects also use Bootstrap 5, a free library of ready-made classes. The module teaches it; here you build the same card by hand first, because then Bootstrap makes sense.", ar:"المشاريع الحقيقية تستعمل أيضًا بوتستراب 5، مكتبة مجانية بأصناف جاهزة. الوحدة تدرّسها؛ هنا تبني نفس البطاقة يدويًا أولًا، لأن بوتستراب تصبح مفهومة بعد ذلك."},
             {t:"note", en:"To put a page online free: create a GitHub account, a repository, upload index.html, and switch on GitHub Pages. This course app itself lives there.", ar:"لوضع صفحة على الأنترنت مجانًا: أنشئ حساب GitHub، ومستودعًا، وارفع index.html، ثم شغّل GitHub Pages. هذا التطبيق نفسه يعيش هناك."},
+            {t:"note", en:"Name files like a professional: index.html, styles.css, all lowercase, no spaces. Wrap the page in <header>, <main> and <footer>: screen readers need them, and interviewers look for them.", ar:"سمِّ الملفّات كالمحترفين: index.html و styles.css، بحروف صغيرة وبدون فراغات. غلّف الصفحة بـ <header> و <main> و <footer>: تحتاجها قارئات الشاشة، ويبحث عنها المشغّلون."},
             {t:"play", key:"M104l6",
               start:{html:"<div class='row'>\n  <div class='card'>\n    <h1>Your name</h1>\n    <p>Future full-stack developer.</p>\n  </div>\n</div>", css:"body{font-family:sans-serif;padding:16px;background:#f4f5fb}\n.row{display:flex;gap:12px}\n.card{background:#fff;padding:16px;border-radius:12px}", js:""},
-              task:{en:"Build your card: an image with alt, an <h1> with your name, a <p> about you, and a mailto link. Keep .row and .card.", ar:"ابنِ بطاقتك: صورة مع alt، و<h1> باسمك، و<p> عنك، ورابط mailto. أبقِ .row و.card."},
+              task:{en:"Build a card you can really show: your English lessons, or a small shop you know. An image with alt, an <h1> with the name, a <p> with the offer in one sentence, and a mailto link to contact you. Keep .row and .card.", ar:"ابنِ بطاقة يمكنك عرضها فعلًا: دروس الإنجليزية التي تعطيها، أو متجر صغير تعرفه. صورة مع alt، و<h1> بالاسم، و<p> بالعرض في جملة واحدة، ورابط mailto للتواصل. أبقِ .row و.card."},
               checks:[
                 {en:"No image with alt text.", ar:"لا توجد صورة مع نصّ alt.", ok:function(d){var i=d.querySelector("img");return !!i && (i.getAttribute("alt")||"").trim().length>=3;}},
                 {en:"The <h1> does not contain your name yet.", ar:"الـ <h1> لا يحتوي اسمك بعد.", ok:function(d){var h=d.querySelector("h1");return !!h && !/your name/i.test(h.textContent);}},
