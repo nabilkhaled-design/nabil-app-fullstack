@@ -826,8 +826,8 @@ function initPlay(box){
     });
   });
   setDev(box,"desk");
-  $(".run",box).addEventListener("click", function(){ runPlay(box); });
-  $(".chk",box).addEventListener("click", function(){ checkPlay(box, box.__practice); });
+  var rb=$(".run",box); if(rb) rb.addEventListener("click", function(){ runPlay(box); });
+  var cb=$(".chk",box); if(cb) cb.addEventListener("click", function(){ checkPlay(box, box.__practice); });
   runPlay(box);
 }
 function readCode(box){ var o={html:"",css:"",js:""}; $$(".ed",box).forEach(function(ta){ o[ta.getAttribute("data-lang")]=ta.value; }); return o; }
