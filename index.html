@@ -85,7 +85,9 @@ ul.plain li{margin:6px 0}
 .tab{background:#1e293b;color:#cbd5e1;border:0;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
 .tab.on{background:#4338ca;color:#fff}
 .play textarea{width:100%;min-height:120px;border:0;background:#0f172a;color:#e2e8f0;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.5;resize:vertical;display:block;outline:none;tab-size:2}
-.play .prevwrap{overflow:hidden;background:#fff;height:180px}
+.play .prevwrap{overflow:hidden;background:#fff;height:180px;position:relative}
+.cols > div{min-width:0}
+.play{max-width:100%}
 .play iframe{width:100%;min-height:170px;border:0;background:#fff;display:block}
 .play .foot{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fafbff}
 .play .foot .btn{margin:0;flex:1}
@@ -598,12 +600,13 @@ function setDev(box,mode){
   var wrap=f.parentElement;
   var avail=(wrap.clientWidth||box.clientWidth||360);
   if(mode==="phone"){
-    f.style.transform=""; f.style.transformOrigin="";
+    f.style.transform=""; f.style.transformOrigin=""; f.style.position="static";
     f.style.width="390px"; f.style.maxWidth="100%"; f.style.margin="0 auto";
     f.style.height="180px"; f.style.display="block";
     wrap.style.height="180px"; wrap.style.overflow="hidden";
   } else {
     var sc=Math.min(1, avail/900);
+    f.style.position="absolute"; f.style.top="0"; f.style.left="0";
     f.style.width="900px"; f.style.maxWidth="none"; f.style.margin="0";
     f.style.transform="scale("+sc.toFixed(4)+")"; f.style.transformOrigin="top left";
     f.style.height="200px"; f.style.display="block";
