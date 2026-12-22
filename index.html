@@ -410,7 +410,7 @@ function load(){
   try{ var r = localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){}
   var old = null;
   try{ old = JSON.parse(localStorage.getItem("ista-dd-v1")||"null"); }catch(e){}
-  var base = {code:{},done:{},quiz:{},certs:{},last:null,name:"Nabil Rkiki"};
+  var base = {code:{},done:{},quiz:{},certs:{},last:null,name:"\u0646\u0628\u064a\u0644 \u0627\u0631\u0642\u064a\u0642\u064a"};
   if(old && old.done){ base.done = old.done; base.code = old.code || {}; base.quiz = old.quiz || {}; base.last = old.last || null; }
   return base;
 }
@@ -458,7 +458,7 @@ function ensureCert(mid){
   if(!quizPassed(mid)) return null;
   if(!S.certs[mid]){
     var date = todayISO();
-    S.certs[mid] = {date:date, name:S.name||"Nabil Rkiki", score:S.quiz[mid].best};
+    S.certs[mid] = {date:date, name:S.name||"\u0646\u0628\u064a\u0644 \u0627\u0631\u0642\u064a\u0642\u064a", score:S.quiz[mid].best};
     S.certs[mid].code = certCode(S.certs[mid].name, mid, date);
     save();
   }
@@ -493,33 +493,74 @@ function makePDF(ops){
   return new Blob([bytes],{type:"application/pdf"});
 }
 
-function certPDF(mid){
-  var meta = modMeta(mid), c = S.certs[mid];
-  var L = [];
-  function line(txt,size,bold,y,color){
-    var f = bold ? "/F2" : "/F1";
-    var x = (842 - tw(txt,size,bold))/2;
-    L.push("BT "+f+" "+size+" Tf "+color+" 1 0 0 1 "+x.toFixed(1)+" "+y+" Tm "+pdfTxt(txt)+" Tj ET");
+function pdfFromJPEG(b64, wpx, hpx){
+  var bin = atob(b64);
+  var content = "q 842 0 0 595 0 0 cm /Im0 Do Q";
+  var objs = [];
+  objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objs[2] = "<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
+  objs[3] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>";
+  objs[4] = "<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream";
+  objs[5] = "<< /Type /XObject /Subtype /Image /Width "+wpx+" /Height "+hpx+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+bin.length+" >>\nstream\n"+bin+"\nendstream";
+  var out = "%PDF-1.4\n", offs = [];
+  for(var i=1;i<=5;i++){ offs[i]=out.length; out += i+" 0 obj\n"+objs[i]+"\nendobj\n"; }
+  var xref = out.length;
+  out += "xref\n0 6\n0000000000 65535 f \n";
+  for(var j=1;j<=5;j++){ out += ("0000000000"+offs[j]).slice(-10)+" 00000 n \n"; }
+  out += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  var bytes = new Uint8Array(out.length);
+  for(var k=0;k<out.length;k++) bytes[k]=out.charCodeAt(k)&0xff;
+  return bytes;
+}
+
+function certImage(mid){
+  var meta = modMeta(mid), c = S.certs[mid], lv = levelOf(mid);
+  var W=1684, H=1190;
+  var cv = document.createElement("canvas"); cv.width=W; cv.height=H;
+  var x = cv.getContext("2d");
+  x.fillStyle="#ffffff"; x.fillRect(0,0,W,H);
+  x.strokeStyle="#4338ca"; x.lineWidth=8; x.strokeRect(56,56,W-112,H-112);
+  x.strokeStyle="#d9b96a"; x.lineWidth=3; x.strokeRect(86,86,W-172,H-172);
+  function mid_line(txt,font,color,y,rtl){
+    x.font=font; x.fillStyle=color; x.textAlign="center";
+    x.direction = rtl ? "rtl" : "ltr";
+    x.fillText(txt, W/2, y);
   }
-  L.push("q 0.26 0.22 0.79 RG 3 w 30 30 782 535 re S Q");
-  L.push("q 0.85 0.72 0.35 RG 1 w 42 42 758 511 re S Q");
-  line("ISTA  ·  DÉVELOPPEMENT DIGITAL", 11, false, 500, "0.42 0.46 0.55");
-  line("CERTIFICATE OF COMPLETION", 27, true, 458, "0.26 0.22 0.79");
-  line("This certifies that", 13, false, 420, "0.36 0.40 0.48");
-  line(c.name, 32, true, 378, "0.12 0.14 0.24");
-  var lv = levelOf(mid); line("has completed Year "+lv.year+", Module "+lv.n+"  ·  "+mid, 15, true, 334, "0.26 0.22 0.79");
-  line(meta.fr, 14, false, 310, "0.24 0.28 0.38");
-  line("of the OFPPT programme Développement Digital (Technicien Spécialisé)", 10.5, false, 284, "0.42 0.46 0.55");
-  line("Module quiz passed with "+c.score+"/10", 11, false, 262, "0.30 0.34 0.42");
-  var left = "Date: "+prettyDate(c.date);
-  var right = "Verification code: "+c.code;
-  L.push("BT /F1 11 Tf 0.30 0.34 0.42 1 0 0 1 70 205 Tm "+pdfTxt(left)+" Tj ET");
-  var xr = 772 - tw(right,11,false);
-  L.push("BT /F2 11 Tf 0.30 0.34 0.42 1 0 0 1 "+xr.toFixed(1)+" 205 Tm "+pdfTxt(right)+" Tj ET");
-  line("The code is generated from the name, the module and the date: the same completion always gives the same code.", 8.5, false, 128, "0.55 0.58 0.66");
-  line("Recompute it to verify: hash of  name | module | date.", 8.5, false, 113, "0.55 0.58 0.66");
-  var ops = L.join("\n");
-  return makePDF(ops);
+  mid_line("ISTA  ·  DÉVELOPPEMENT DIGITAL","22px sans-serif","#6b7280",205,false);
+  mid_line("CERTIFICATE OF COMPLETION","bold 56px sans-serif","#4338ca",300,false);
+  mid_line("This certifies that","26px sans-serif","#5b6478",382,false);
+  var isAr = /[\u0600-\u06FF]/.test(c.name);
+  mid_line(c.name, "bold "+(isAr?74:66)+"px sans-serif", "#12172b", 492, isAr);
+  mid_line("has completed Year "+lv.year+", Module "+lv.n+"  ·  "+mid,"bold 30px sans-serif","#4338ca",584,false);
+  mid_line(meta.fr,"28px sans-serif","#3a4152",636,false);
+  mid_line("of the OFPPT programme Développement Digital (Technicien Spécialisé)","21px sans-serif","#6b7280",692,false);
+  mid_line("Module quiz passed with "+c.score+"/10","22px sans-serif","#4b5563",742,false);
+  x.direction="ltr"; x.textAlign="left"; x.font="22px sans-serif"; x.fillStyle="#4b5563";
+  x.fillText("Date: "+prettyDate(c.date), 140, 1000);
+  x.textAlign="right"; x.font="bold 22px sans-serif";
+  x.fillText("Verification code: "+c.code, W-140, 1000);
+  mid_line("The code is generated from the name, the module and the date: the same completion always gives the same code.","17px sans-serif","#8a90a6",1058,false);
+  mid_line("Recompute it to verify: hash of  name | module | date.","17px sans-serif","#8a90a6",1086,false);
+  return { dataUrl: cv.toDataURL("image/jpeg",0.92), w:W, h:H };
+}
+function certPDF(mid){
+  var img = certImage(mid);
+  return pdfFromJPEG(img.dataUrl.split(",")[1], img.w, img.h);
+}
+function b64FromBytes(bytes){
+  var chunk=0x8000, out="";
+  for(var i=0;i<bytes.length;i+=chunk){ out += String.fromCharCode.apply(null, bytes.subarray(i, i+chunk)); }
+  return btoa(out);
+}
+function savePDF(mid){
+  var bytes = certPDF(mid), name = "ISTA-"+mid+"-certificate.pdf";
+  if(window.Android && window.Android.savePdf){ window.Android.savePdf(b64FromBytes(bytes), name); return "android"; }
+  var blob = new Blob([bytes],{type:"application/pdf"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a"); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },4000);
+  return "browser";
 }
 function levelOf(mid){ for(var yi=0; yi<COURSE.years.length; yi++){ var ms=COURSE.years[yi].modules; for(var i=0;i<ms.length;i++){ if(ms[i].id===mid) return {year:yi+1, n:i+1}; } } return {year:1,n:1}; }
 
@@ -826,15 +867,10 @@ function viewCert(mid){
     h+='<button class="btn" data-go="#/q/'+mid+'">Go to the quiz</button>';
     $("#app").innerHTML=h; return;
   }
+  var img = certImage(mid);
   var h='<h1>Your certificate</h1>'+ar("شهادتك");
-  h+='<div class="cert"><div class="big">CERTIFICATE OF COMPLETION</div>';
-  h+='<div class="small">This certifies that</div>';
-  h+='<div class="name">'+esc(c.name)+'</div>';
-  var lvc=levelOf(mid); h+='<div class="small">has completed Year '+lvc.year+', Module '+lvc.n+' · '+esc(mid)+'</div>';
-  h+='<div style="font-weight:700;margin:4px 0">'+esc(meta.fr)+'</div>';
-  h+='<div class="small">OFPPT programme Développement Digital · quiz '+c.score+'/10</div>';
-  h+='<div class="small">'+prettyDate(c.date)+'</div>';
-  h+='<div class="code">'+esc(c.code)+'</div></div>';
+  h+='<img id="certimg" alt="Certificate of completion" style="width:100%;border:1px solid #e3e6f0;border-radius:14px;display:block;margin:10px 0" src="'+img.dataUrl+'">';
+  h+='<div class="small center">Verification code: <b>'+esc(c.code)+'</b></div>';
   h+='<button class="btn gold" id="dl">⬇ Download the PDF</button>';
   h+='<div class="small" style="margin:6px 0 14px">A real A4 PDF you can print or send. The verification code is generated from the name, the module and the date, so the same completion always gives the same code.</div>';
   h+=ar("ملفّ PDF بحجم A4 يمكنك طبعه أو إرساله. رمز التحقق يُحسب من الاسم والوحدة والتاريخ، فالشهادة نفسها تعطي دائمًا الرمز نفسه.");
@@ -844,14 +880,10 @@ function viewCert(mid){
   h+='<div class="small">Changing the name changes the code, because the code is computed from the name, the module and the date.</div>';
   $("#app").innerHTML=h;
   $("#dl").addEventListener("click", function(){
-    var blob=certPDF(mid), url=URL.createObjectURL(blob);
-    var a=document.createElement("a");
-    a.href=url; a.download="ISTA-"+mid+"-certificate.pdf";
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },4000);
+    try { savePDF(mid); } catch(e) { alert("Could not build the PDF: "+e.message); }
   });
   $("#savename").addEventListener("click", function(){
-    var v=$("#nm").value.trim()||"Nabil Rkiki";
+    var v=$("#nm").value.trim()||"\u0646\u0628\u064a\u0644 \u0627\u0631\u0642\u064a\u0642\u064a";
     S.name=v; S.certs[mid].name=v; S.certs[mid].code=certCode(v,mid,S.certs[mid].date); save(); render();
   });
 }
