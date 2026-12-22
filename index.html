@@ -401,11 +401,6 @@ const COURSE = {
 (function(){
 "use strict";
 var KEY = "ista-dd-v2";
-var S = load();
-var quizRun = null;
-var lastErr = {};
-var activeBox = null;
-
 var STORE = {
   get: function(k){
     try{ if(window.Android && window.Android.getPref){ var v=window.Android.getPref(k); if(v) return v; } }catch(e){}
@@ -420,6 +415,11 @@ var STORE = {
     try{ localStorage.removeItem(k); }catch(e){}
   }
 };
+var S = load();
+var quizRun = null;
+var lastErr = {};
+var activeBox = null;
+
 function load(){
   try{ var r = STORE.get(KEY); if(r) return JSON.parse(r); }catch(e){}
   var old = null;
