@@ -371,7 +371,7 @@ const COURSE = {
             {t:"note", en:"To put a page online free: create a GitHub account, a repository, upload index.html, and switch on GitHub Pages. This course app itself lives there.", ar:"لوضع صفحة على الأنترنت مجانًا: أنشئ حساب GitHub، ومستودعًا، وارفع index.html، ثم شغّل GitHub Pages. هذا التطبيق نفسه يعيش هناك."},
             {t:"note", en:"Name files like a professional: index.html, styles.css, all lowercase, no spaces. Wrap the page in <header>, <main> and <footer>: screen readers need them, and interviewers look for them.", ar:"سمِّ الملفّات كالمحترفين: index.html و styles.css، بحروف صغيرة وبدون فراغات. غلّف الصفحة بـ <header> و <main> و <footer>: تحتاجها قارئات الشاشة، ويبحث عنها المشغّلون."},
             {t:"play", key:"M104l6",
-              start:{html:"<div class='row'>\n  <div class='card'>\n    <h1>Your name</h1>\n    <p>Future full-stack developer.</p>\n  </div>\n</div>", css:"body{font-family:sans-serif;padding:16px;background:#f4f5fb}\n.row{display:flex;gap:12px}\n.card{background:#fff;padding:16px;border-radius:12px}", js:""},
+              start:{html:"<div class='row'>\n  <div class='card'>\n    <img src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'140\' height=\'140\'><rect width=\'140\' height=\'140\' fill=\'%234338ca\'/><text x=\'70\' y=\'78\' font-size=\'16\' fill=\'white\' text-anchor=\'middle\'>photo</text></svg>' alt=''>\n    <h1>Your name</h1>\n    <p>Future full-stack developer.</p>\n  </div>\n</div>", css:"body{font-family:sans-serif;padding:16px;background:#f4f5fb}\n.row{display:flex;gap:12px}\n.card{background:#fff;padding:16px;border-radius:12px}", js:""},
               task:{en:"Build a card you can really show: your English lessons, or a small shop you know. An image with alt, an <h1> with the name, a <p> with the offer in one sentence, and a mailto link to contact you. Keep .row and .card.", ar:"ابنِ بطاقة يمكنك عرضها فعلًا: دروس الإنجليزية التي تعطيها، أو متجر صغير تعرفه. صورة مع alt، و<h1> بالاسم، و<p> بالعرض في جملة واحدة، ورابط mailto للتواصل. أبقِ .row و.card."},
               checks:[
                 {en:"No image with alt text.", ar:"لا توجد صورة مع نصّ alt.", ok:function(d){var i=d.querySelector("img");return !!i && (i.getAttribute("alt")||"").trim().length>=3;}},
@@ -557,6 +557,16 @@ function initPlay(box){
       $$(".ed",box).forEach(function(ta){ ta.style.display = (ta.getAttribute("data-lang")===lang) ? "block" : "none"; });
     });
   });
+  $$(".dev",box).forEach(function(db){
+    db.addEventListener("click", function(){
+      $$(".dev",box).forEach(function(x){ x.classList.remove("on"); });
+      db.classList.add("on");
+      var f=$(".prev",box), phone = db.getAttribute("data-w")==="phone";
+      f.style.width = phone ? "390px" : "100%";
+      f.style.margin = phone ? "0 auto" : "0";
+      f.style.display = "block";
+    });
+  });
   $(".run",box).addEventListener("click", function(){ runPlay(box); });
   $(".chk",box).addEventListener("click", function(){ checkPlay(box); });
   runPlay(box);
@@ -717,7 +727,7 @@ function viewLesson(mid,lid){
     else if(b.t==="play" && b===play){
       right+='<div class="task"><div class="t">Your turn</div>'+esc(b.task.en)+ar(b.task.ar)+'</div>';
       right+='<div class="play" data-key="'+b.key+'" id="play-'+b.key+'">';
-      right+='<div class="head"><button class="tab on" data-lang="html">HTML</button><button class="tab" data-lang="css">CSS</button><button class="tab" data-lang="js">JS</button></div>';
+      right+='<div class="head"><button class="tab on" data-lang="html">HTML</button><button class="tab" data-lang="css">CSS</button><button class="tab" data-lang="js">JS</button><span style="flex:1"></span><button class="tab dev on" data-w="desk" title="Desktop width">🖥</button><button class="tab dev" data-w="phone" title="Phone width">📱</button></div>';
       right+='<textarea class="ed" data-lang="html" spellcheck="false"></textarea>';
       right+='<textarea class="ed" data-lang="css" spellcheck="false" style="display:none"></textarea>';
       right+='<textarea class="ed" data-lang="js" spellcheck="false" style="display:none"></textarea>';
