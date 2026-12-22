@@ -537,6 +537,19 @@ window.addEventListener("message", function(ev){
     }
   }
 });
+function setDev(box,mode){
+  var f=$(".prev",box); if(!f) return;
+  if(mode==="phone"){
+    f.style.width="390px"; f.style.maxWidth="100%"; f.style.margin="0 auto";
+    f.style.transform=""; f.style.transformOrigin=""; f.style.marginBottom=""; f.style.height="";
+  } else {
+    var w=(box.clientWidth||360)-2, sc=Math.min(1, w/900);
+    f.style.width="900px"; f.style.maxWidth="none"; f.style.margin="0";
+    f.style.transform="scale("+sc.toFixed(3)+")"; f.style.transformOrigin="top left";
+    f.style.height="190px"; f.style.marginBottom=(-(190*(1-sc)).toFixed(0))+"px";
+  }
+  f.style.display="block";
+}
 function initPlay(box){
   var key = box.getAttribute("data-key");
   var tpl = box.__tpl;
@@ -561,12 +574,10 @@ function initPlay(box){
     db.addEventListener("click", function(){
       $$(".dev",box).forEach(function(x){ x.classList.remove("on"); });
       db.classList.add("on");
-      var f=$(".prev",box), phone = db.getAttribute("data-w")==="phone";
-      f.style.width = phone ? "390px" : "100%";
-      f.style.margin = phone ? "0 auto" : "0";
-      f.style.display = "block";
+      setDev(box, db.getAttribute("data-w"));
     });
   });
+  setDev(box,"desk");
   $(".run",box).addEventListener("click", function(){ runPlay(box); });
   $(".chk",box).addEventListener("click", function(){ checkPlay(box); });
   runPlay(box);
